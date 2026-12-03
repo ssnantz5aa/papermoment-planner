@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF8F4">
+<meta name="description" content="매일 개역한글 말씀과 QT 묵상, 기도제목과 응답의 기록을 한곳에 담는 페이퍼모먼트 QT · 기도노트">
+<title>✝️ QT · 기도노트 | 페이퍼모먼트</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  color-scheme:light;
+  --char:#242426; --char-2:#3c3c3f; --char-3:#57575b;
+  --ivory:#FAF8F4; --paper:#FFFFFF; --paper-2:#FDFBF6;
+  --gold:#B8965A; --gold-2:#9C7C46; --gold-wash:#F5ECDC; --gold-line:#E5D5B7;
+  --sage:#6C7F6C; --sage-2:#54664F; --sage-wash:#EDF1EA;
+  --ink:#2B2B2D; --ink-2:#56534D; --muted:#8B877E; --faint:#BAB5A9;
+  --line:#E9E4D9; --line-2:#F1ECE2;
+  --r:18px;
+  --shadow:0 1px 2px rgba(36,36,38,.03), 0 16px 36px -24px rgba(36,36,38,.32);
+  --serif:"Hahmlet","Nanum Myeongjo","NanumMyeongjo","AppleMyungjo","AppleMyungjo L" ,"Batang","바탕","Palatino Linotype",Georgia,serif;
+  --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Nanum Gothic","Segoe UI",sans-serif;
+  --hand:"Nanum Pen","Nanum Pen Script","Apple SD Gothic Neo",cursive;
+}
+html,body{margin:0;padding:0}
+html{background:#F5F1E9}
+body{
+  background:linear-gradient(180deg,#FFFDF9 0%,#FAF8F4 26%,#F5F1E9 100%);
+  color:var(--ink); font-family:var(--sans); font-size:15.5px; line-height:1.68;
+  letter-spacing:-.012em; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  min-height:100vh;
+}
+.app{max-width:680px; margin:0 auto; padding:0 16px calc(96px + env(safe-area-inset-bottom));}
+
+/* ── top bar ─────────────────────────────── */
+.topbar{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:14px 2px 10px; position:sticky; top:0; z-index:20;
+  background:linear-gradient(180deg,rgba(252,250,246,.97) 62%,rgba(252,250,246,0));
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+}
+.brand{display:flex; align-items:center; gap:9px; min-width:0}
+.brand-mark{
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  border:1px solid var(--gold-line); color:var(--gold-2); font-size:13px; line-height:1;
+  background:linear-gradient(180deg,#FFFDF8,#F7F1E4);
+}
+.brand-text{display:flex; flex-direction:column; line-height:1.15; min-width:0}
+.brand-text b{font-family:var(--serif); font-weight:600; font-size:15px; letter-spacing:-.01em; color:var(--char)}
+.brand-text i{font-style:normal; font-size:8.5px; letter-spacing:.28em; color:var(--faint); margin-top:3px; text-transform:uppercase}
+.streak-chip{
+  font-family:inherit; font-size:11.5px; letter-spacing:.02em; color:var(--gold-2);
+  background:linear-gradient(180deg,#FFFCF4,#F8F0DF); border:1px solid var(--gold-line);
+  border-radius:999px; padding:6px 11px 6px 9px; display:inline-flex; align-items:center; gap:6px;
+  white-space:nowrap; cursor:default;
+}
+.streak-chip b{font-size:13px; color:var(--char); font-weight:700}
+.streak-chip .flame{font-size:11px; color:var(--gold)}
+
+/* ── bottom tabs ─────────────────────────── */
+.tabbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:30;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:2px;
+  padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+  background:rgba(250,248,244,.95); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);
+}
+.tab{
+  font-family:inherit; font-size:10.5px; letter-spacing:.02em; color:var(--muted);
+  background:none; border:0; border-radius:12px; padding:6px 2px 5px; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:3px; position:relative;
+  transition:color .18s ease, background .18s ease;
+}
+.tab svg{width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
+.tab.is-active{color:var(--char); font-weight:600}
+.tab.is-active::before{
+  content:""; position:absolute; top:-7px; left:50%; transform:translateX(-50%);
+  width:18px; height:2px; border-radius:2px; background:var(--gold);
+}
+.tab:active{background:rgba(184,150,90,.08)}
+
+/* ── panels ──────────────────────────────── */
+main{display:block}
+.col{display:contents}
+.panel{display:none; padding-top:6px}
+body[data-tab="today"]  #panel-today,
+body[data-tab="note"]   #panel-note,
+body[data-tab="prayer"] #panel-prayer,
+body[data-tab="log"]    #panel-log{display:block; animation:fade .22s ease both}
+@keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+.panel > * + *{margin-top:14px}
+
+.label{font-size:10px; letter-spacing:.22em; color:var(--faint); text-transform:uppercase; font-weight:600}
+.panel-head{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; padding:2px 2px 4px}
+.panel-head h2{
+  font-family:var(--serif); font-weight:600; font-size:20px; letter-spacing:-.02em;
+  margin:5px 0 0; color:var(--char); line-height:1.3;
+}
+.panel-date{font-size:11.5px; color:var(--muted); letter-spacing:.01em; text-align:right; line-height:1.5}
+
+/* ── date bar ────────────────────────────── */
+.datebar{display:grid; grid-template-columns:40px 1fr 40px; align-items:center; gap:4px; margin-top:4px}
+.icon-btn{
+  width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--paper);
+  color:var(--ink-2); font-size:19px; line-height:1; display:grid; place-items:center; cursor:pointer;
+  transition:border-color .18s ease, background .18s ease, color .18s ease;
+}
+.icon-btn:active{background:var(--gold-wash)}
+.icon-btn[disabled]{opacity:.3; cursor:default}
+.datelabel{
+  font-family:var(--serif); font-size:16.5px; font-weight:600; letter-spacing:-.01em; color:var(--char);
+  background:none; border:0; padding:6px 2px; cursor:pointer; text-align:center;
+}
+.daymeta{display:flex; align-items:center; justify-content:center; gap:8px; font-size:11px; letter-spacing:.14em; color:var(--faint); margin-top:-6px}
+.daymeta .sep{opacity:.55}
+.linkbtn{font-family:inherit; font-size:11px; letter-spacing:.06em; color:var(--gold-2); background:none; border:0; padding:2px 0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--gold-line)}
+
+/* ── verse card ──────────────────────────── */
+.verse-card{
+  position:relative; background:var(--paper); border:1px solid var(--line); border-radius:var(--r);
+  padding:23px 21px 17px; box-shadow:var(--shadow); overflow:hidden; margin-top:16px;
+}
+.verse-card::before{content:""; position:absolute; inset:7px; border:1px solid var(--line-2); border-radius:12px; pointer-events:none}
+.verse-card::after{
+  content:""; position:absolute; top:0; left:50%; transform:translateX(-50%);
+  width:56px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.verse-label{display:flex; align-items:center; gap:8px; font-size:9.5px; letter-spacing:.24em; color:var(--gold-2); text-transform:uppercase; font-weight:600}
+.verse-label::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--gold-line),transparent)}
+.verse-text{
+  font-family:var(--serif); font-size:19px; line-height:2; letter-spacing:-.015em; color:var(--char);
+  margin:15px 2px 13px; word-break:keep-all; text-wrap:pretty;
+}
+.verse-ref{text-align:right; font-size:11.5px; letter-spacing:.16em; color:var(--gold-2); font-weight:600}
+.verse-actions{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; padding-top:12px; border-top:1px dashed var(--line)}
+.entry-badge{font-size:11px; letter-spacing:.02em; color:var(--sage-2); display:inline-flex; align-items:center; gap:5px}
+.entry-badge .dot{width:5px; height:5px; border-radius:50%; background:var(--sage); display:inline-block}
+.entry-badge.empty{color:var(--faint)}
+.entry-badge.empty .dot{background:var(--faint)}
+
+/* ── streak card ─────────────────────────── */
+.card{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:17px 18px; box-shadow:var(--shadow)}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.streak-line{display:flex; align-items:baseline; gap:5px; margin-top:6px}
+.streak-num{font-family:var(--serif); font-size:32px; font-weight:600; line-height:1; color:var(--char); letter-spacing:-.02em}
+.streak-unit{font-size:12px; color:var(--muted)}
+.weekdots{display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:14px}
+.wd{display:flex; flex-direction:column; align-items:center; gap:5px}
+.wd i{font-style:normal; font-size:9.5px; letter-spacing:.04em; color:var(--faint)}
+.wd b{width:100%; height:5px; border-radius:3px; background:var(--line-2)}
+.wd.on b{background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.wd.today i{color:var(--char); font-weight:700}
+.wd.today b{box-shadow:0 0 0 1px var(--gold-line)}
+.hint{font-size:11.5px; color:var(--muted); margin:12px 0 0; letter-spacing:.01em; line-height:1.6}
+
+/* ── buttons ─────────────────────────────── */
+.btn{
+  font-family:inherit; font-size:14px; font-weight:600; letter-spacing:-.01em;
+  border-radius:12px; padding:12px 16px; border:1px solid transparent; cursor:pointer;
+  transition:transform .12s ease, background .18s ease, border-color .18s ease, opacity .18s ease;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--char); color:#FBF7ED}
+.btn.primary:active{background:#000}
+.btn.gold{background:linear-gradient(180deg,#C4A369,#AE8A4C); color:#FFFDF7; border-color:#A5824A}
+.btn.ghost{background:transparent; border-color:var(--line); color:var(--ink-2)}
+.btn.ghost:active{background:var(--gold-wash)}
+.btn.sm{font-size:12.5px; padding:8px 13px; border-radius:10px}
+.btn.block{width:100%}
+.cta-row{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:14px}
+
+/* ── forms ───────────────────────────────── */
+input,textarea,select{
+  font-family:inherit; font-size:15px; line-height:1.65; color:var(--ink); width:100%;
+  background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:11px 13px;
+  outline:none; -webkit-appearance:none; appearance:none; transition:border-color .18s ease, box-shadow .18s ease;
+}
+textarea{resize:vertical; min-height:64px}
+input::placeholder,textarea::placeholder{color:var(--faint); letter-spacing:-.01em}
+input:focus,textarea:focus,select:focus{border-color:var(--gold); box-shadow:0 0 0 3px rgba(184,150,90,.12)}
+select{
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;
+  background-size:5px 5px,5px 5px; background-repeat:no-repeat; padding-right:34px;
+}
+.field{display:flex; flex-direction:column; gap:6px}
+.field > label,.flabel{font-size:11px; letter-spacing:.1em; color:var(--muted); font-weight:600; padding-left:2px}
+.field .flabel em{font-style:normal; color:var(--faint); letter-spacing:.02em; font-weight:400; margin-left:5px}
+.flabel-row{display:flex; align-items:center; justify-content:space-between; gap:8px; padding-left:2px}
+.flabel-row .mini{padding:3px 10px; border-radius:8px}
+.mini{
+  font-family:inherit; font-size:11.5px; color:var(--gold-2); background:var(--gold-wash);
+  border:1px solid var(--gold-line); border-radius:10px; padding:0 11px; white-space:nowrap; cursor:pointer; font-weight:600;
+}
+.mini:active{background:#F0E4CD}
+
+/* ── note panel ──────────────────────────── */
+.note-card{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:18px; box-shadow:var(--shadow)}
+.note-card .field + .field{margin-top:15px}
+.thanks-grid{display:flex; flex-direction:column; gap:8px; margin-top:7px}
+.thanks-row{display:flex; align-items:center; gap:8px}
+.thanks-num{
+  width:21px; height:21px; flex:0 0 auto; border-radius:50%; display:grid; place-items:center;
+  font-size:10px; color:var(--gold-2); border:1px solid var(--gold-line); background:#FDF8EE; font-weight:700;
+}
+.note-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:16px; padding-top:14px; border-top:1px solid var(--line-2)}
+.save-state{font-size:11.5px; color:var(--muted); letter-spacing:.01em}
+.save-state.on{color:var(--sage-2)}
+.note-actions{display:flex; gap:8px}
+
+/* ── prayer panel ────────────────────────── */
+.counts{display:flex; gap:8px; margin-top:2px}
+.count-pill{
+  flex:1; background:var(--paper); border:1px solid var(--line); border-radius:13px; padding:11px 13px;
+  display:flex; flex-direction:column; gap:1px;
+}
+.count-pill b{font-family:var(--serif); font-size:22px; line-height:1.1; color:var(--char); font-weight:600}
+.count-pill span{font-size:10.5px; letter-spacing:.1em; color:var(--muted)}
+.count-pill.gold{background:linear-gradient(180deg,#FFFCF5,#FBF3E3); border-color:var(--gold-line)}
+.count-pill.gold b{color:var(--gold-2)}
+
+.addbox{background:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:15px; box-shadow:var(--shadow)}
+.catchips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.chip{
+  font-family:inherit; font-size:12px; letter-spacing:-.01em; color:var(--ink-2); background:var(--paper-2);
+  border:1px solid var(--line); border-radius:999px; padding:6px 13px; cursor:pointer; transition:all .16s ease;
+}
+.chip[aria-pressed="true"]{background:var(--char); border-color:var(--char); color:#FBF7ED; font-weight:600}
+.chip.sage[aria-pressed="true"]{background:var(--sage); border-color:var(--sage)}
+.addfoot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px}
+.err{font-size:11.5px; color:#A9603F; letter-spacing:.01em}
+
+.filters{display:flex; flex-direction:column; gap:8px}
+.chips-scroll{display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none}
+.chips-scroll .chip{flex:0 0 auto; white-space:nowrap}
+.chips-scroll::-webkit-scrollbar{display:none}
+.seg{display:grid; grid-template-columns:repeat(3,1fr); gap:0; background:var(--paper-2); border:1px solid var(--line); border-radius:11px; padding:3px}
+.seg button{
+  font-family:inherit; font-size:11.5px; color:var(--muted); background:none; border:0; border-radius:8px;
+  padding:7px 4px; cursor:pointer; letter-spacing:.01em;
+}
+.seg button[aria-pressed="true"]{background:var(--paper); color:var(--char); font-weight:600; box-shadow:0 1px 3px rgba(36,36,38,.09)}
+
+ul.list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px}
+.prayer{
+  background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:13px 14px 12px;
+  box-shadow:0 1px 2px rgba(36,36,38,.02); position:relative;
+}
+.prayer.answered{background:linear-gradient(180deg,#FFFDF8,#FFFCF4); border-color:var(--gold-line)}
+.prayer.answered::before{content:""; position:absolute; left:0; top:12px; bottom:12px; width:2px; border-radius:2px; background:linear-gradient(180deg,var(--gold),var(--gold-line))}
+.p-top{display:flex; align-items:center; gap:7px; font-size:10px; letter-spacing:.1em; color:var(--faint)}
+.p-top .cat{color:var(--sage-2); font-weight:600; letter-spacing:.04em}
+.p-top .spacer{flex:1}
+.p-text{margin:7px 0 0; font-size:14.5px; line-height:1.65; color:var(--char); word-break:keep-all; white-space:pre-wrap}
+.p-actions{display:flex; align-items:center; gap:7px; margin-top:11px}
+.status{
+  font-family:inherit; font-size:11.5px; font-weight:600; border-radius:999px; padding:5px 12px; cursor:pointer;
+  border:1px solid var(--line); background:var(--paper-2); color:var(--ink-2); letter-spacing:.01em;
+}
+.status:active{transform:translateY(1px)}
+.status.done{background:var(--gold-wash); border-color:var(--gold-line); color:var(--gold-2)}
+.p-del{font-family:inherit; font-size:11px; color:var(--faint); background:none; border:0; padding:4px 2px; cursor:pointer; margin-left:auto; text-decoration:underline; text-underline-offset:3px}
+.p-del:hover{color:#A9603F}
+.note-wrap{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line)}
+.note-wrap label{display:block; font-size:10px; letter-spacing:.1em; color:var(--gold-2); font-weight:600; margin-bottom:5px}
+.note-wrap textarea{font-size:13.5px; min-height:52px; background:var(--paper-2)}
+.confirm{
+  margin-top:10px; padding:10px 12px; border-radius:10px; background:#FBF1ED; border:1px solid #E8D3C9;
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12px; color:#8A4B32;
+}
+.confirm span{flex:1; min-width:120px; letter-spacing:.01em}
+.confirm button{font-family:inherit; font-size:11.5px; font-weight:600; border-radius:8px; padding:5px 11px; cursor:pointer; border:1px solid transparent}
+.confirm .yes{background:#A9603F; color:#fff}
+.confirm .no{background:#fff; border-color:#E0CDC2; color:#8A4B32}
+
+/* ── log panel ───────────────────────────── */
+.log-filters{display:grid; grid-template-columns:1fr 1.2fr; gap:8px}
+.log-filters select,.log-filters input{font-size:13px; padding:9px 11px; border-radius:10px}
+.log-filters select{background-position:calc(100% - 15px) 17px,calc(100% - 10px) 17px}
+.log-summary{display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.08em; color:var(--faint); padding:0 3px}
+.logitem{
+  display:flex; gap:12px; background:var(--paper); border:1px solid var(--line); border-radius:14px;
+  padding:13px 14px; cursor:pointer; transition:border-color .16s ease, transform .12s ease;
+}
+.logitem:active{transform:scale(.994); border-color:var(--gold-line)}
+.log-date{flex:0 0 64px; border-right:1px solid var(--line-2); padding-right:11px; text-align:left}
+.log-date b{display:block; font-family:var(--serif); font-size:19px; font-weight:600; color:var(--char); line-height:1.1}
+.log-date span{display:block; font-size:9.5px; letter-spacing:.04em; color:var(--faint); margin-top:4px; white-space:nowrap}
+.log-body{min-width:0; flex:1}
+.log-ref{font-size:10px; letter-spacing:.12em; color:var(--gold-2); font-weight:600}
+.log-body p{margin:4px 0 0; font-size:13px; line-height:1.6; color:var(--ink-2); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all}
+.log-tags{display:flex; gap:5px; margin-top:7px; flex-wrap:wrap}
+.tag{font-size:9.5px; letter-spacing:.05em; color:var(--muted); background:var(--paper-2); border:1px solid var(--line-2); border-radius:5px; padding:1.5px 6px}
+.tag.gold{color:var(--gold-2); background:#FDF8EE; border-color:var(--gold-line)}
+
+.backup{margin-top:4px}
+.backup h3{font-family:var(--serif); font-size:15.5px; font-weight:600; margin:0 0 5px; color:var(--char)}
+.backup p{margin:0; font-size:12px; line-height:1.7; color:var(--muted); letter-spacing:.005em}
+.btn-row{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0 10px}
+.fine{font-size:10.5px !important; color:var(--faint) !important; line-height:1.65 !important; padding-top:10px; border-top:1px solid var(--line-2); margin-top:10px !important}
+
+.empty{text-align:center; padding:26px 18px; border:1px dashed var(--line); border-radius:14px; background:rgba(255,255,255,.5)}
+.empty .sym{font-size:20px; color:var(--gold-line); display:block; margin-bottom:7px}
+.empty p{margin:0; font-size:12.5px; color:var(--muted); line-height:1.7}
+
+.appfoot{
+  margin-top:26px; padding:14px 4px 4px; border-top:1px solid var(--line-2);
+  font-size:9.5px; letter-spacing:.16em; color:var(--faint); text-transform:uppercase; text-align:center;
+}
+
+/* ── toast ───────────────────────────────── */
+#toast{
+  position:fixed; left:50%; transform:translate(-50%,14px); bottom:calc(84px + env(safe-area-inset-bottom));
+  background:rgba(36,36,38,.94); color:#FBF7ED; font-size:12.5px; letter-spacing:.01em;
+  padding:9px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .22s ease, transform .22s ease;
+  z-index:60; max-width:88vw; text-align:center; box-shadow:0 10px 24px -12px rgba(0,0,0,.5);
+}
+#toast.on{opacity:1; transform:translate(-50%,0)}
+
+/* ── wide screens ────────────────────────── */
+@media (min-width:760px){
+  .verse-text{font-size:21px}
+}
+@media (min-width:980px){
+  .app{max-width:1120px; padding:0 34px 56px}
+  .topbar{padding:20px 2px 14px}
+  .brand-text b{font-size:16.5px}
+  .tabbar{
+    position:static; width:max-content; margin:0 0 20px; padding:5px; display:flex;
+    border:1px solid var(--line); border-radius:999px; background:var(--paper); box-shadow:var(--shadow);
+    backdrop-filter:none;
+  }
+  .tab{flex-direction:row; gap:7px; padding:8px 18px; border-radius:999px; font-size:12.5px}
+  .tab.is-active{background:var(--char); color:#FBF7ED}
+  .tab.is-active::before{display:none}
+  main{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr); gap:26px; align-items:start}
+  .col{display:flex; flex-direction:column; gap:22px; min-width:0}
+  .panel{display:block !important; animation:none; padding-top:0; margin:0}
+  .panel > * + *{margin-top:16px}
+  .appfoot{margin-top:30px}
+  #toast{bottom:28px}
+}
+</style>
+</head>
+<body data-tab="today">
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">✝</span>
+      <span class="brand-text"><b>QT · 기도노트</b><i>Paper Moment</i></span>
+    </div>
+    <span class="streak-chip" id="topStreak" aria-live="polite"><span class="flame">✦</span><span>연속</span><b>0</b><span>일</span></span>
+  </header>
+
+  <nav class="tabbar" role="tablist" aria-label="메뉴">
+    <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="today">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
+      <span>말씀</span>
+    </button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l.9-3.9L16 5a1.8 1.8 0 0 1 2.6 0l.4.4a1.8 1.8 0 0 1 0 2.6L8.4 18.6z"/><path d="M14.5 6.5l3 3"/></svg>
+      <span>묵상</span>
+    </button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="prayer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.2-4.4-7.2-9.3A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.2 2.7c0 4.9-7.2 9.3-7.2 9.3z"/></svg>
+      <span>기도</span>
+    </button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="log">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11v16l-5.5-3.7L6.5 20z"/><path d="M9.5 8.5h5"/></svg>
+      <span>기록</span>
+    </button>
+  </nav>
+
+  <main>
+    <div class="col col-a">
+
+      <!-- ═══ 오늘의 말씀 ═══ -->
+      <section class="panel" id="panel-today" role="tabpanel" aria-label="오늘의 말씀">
+        <div class="datebar">
+          <button class="icon-btn" type="button" id="prevDay" aria-label="이전 날">‹</button>
+          <button class="datelabel" type="button" id="dateLabel">오늘</button>
+          <button class="icon-btn" type="button" id="nextDay" aria-label="다음 날">›</button>
+        </div>
+        <div class="daymeta"><span id="dayIndex">DAY 001</span><span class="sep">·</span><span id="dayProgress">1/31</span><button class="linkbtn" type="button" id="todayBtn">오늘로</button></div>
+
+        <article class="verse-card">
+          <div class="verse-label">오늘의 말씀</div>
+          <p class="verse-text" id="verseText"></p>
+          <div class="verse-ref" id="verseRef"></div>
+          <div class="verse-actions">
+            <span class="entry-badge empty" id="entryBadge"><span class="dot"></span>아직 묵상 전</span>
+            <button class="mini" type="button" id="verseCopy">본문 구절에 담기</button>
+          </div>
+        </article>
+
+        <section class="card">
+          <div class="card-head">
+            <span class="label">Quiet Time Streak</span>
+            <span class="hint" style="margin:0">최근 7일</span>
+          </div>
+          <div class="streak-line"><span class="streak-num" id="streakNum">0</span><span class="streak-unit">일 연속 QT</span></div>
+          <div class="weekdots" id="weekDots"></div>
+          <p class="hint" id="streakHint">오늘의 말씀을 붙들고 첫 묵상을 남겨 보세요.</p>
+        </section>
+
+        <div class="cta-row">
+          <button class="btn primary" type="button" id="goNote">묵상 쓰기</button>
+          <button class="btn ghost" type="button" id="goPrayer">기도제목</button>
+        </div>
+      </section>
+
+      <!-- ═══ QT 묵상 노트 ═══ -->
+      <section class="panel" id="panel-note" role="tabpanel" aria-label="QT 묵상 노트">
+        <div class="panel-head">
+          <div><span class="label">Meditation</span><h2>QT 묵상 노트</h2></div>
+          <span class="panel-date" id="noteDate"></span>
+        </div>
+
+        <div class="note-card">
+          <div class="field">
+            <div class="flabel-row">
+              <label class="flabel" for="fVerse">본문 구절</label>
+              <button class="mini" type="button" id="fillVerse">말씀 넣기</button>
+            </div>
+            <textarea id="fVerse" rows="2" placeholder="마음에 남은 구절을 적어 보세요"></textarea>
+          </div>
+          <div class="field">
+            <label class="flabel" for="fBody">오늘 내게 주신 말씀 <em>묵상</em></label>
+            <textarea id="fBody" rows="4" placeholder="이 말씀이 오늘 나에게 어떤 의미인지 적어 보세요"></textarea>
+          </div>
+          <div class="field">
+            <label class="flabel" for="fApply">삶의 적용 · 결단 <em>한 가지</em></label>
+            <textarea id="fApply" rows="3" placeholder="오늘 하루 어디에 적용할까요?"></textarea>
+          </div>
+          <div class="field">
+            <span class="flabel">감사 세 가지</span>
+            <div class="thanks-grid">
+              <div class="thanks-row"><span class="thanks-num">1</span><input id="fThanks1" type="text" placeholder="감사한 일"></div>
+              <div class="thanks-row"><span class="thanks-num">2</span><input id="fThanks2" type="text" placeholder="감사한 일"></div>
+              <div class="thanks-row"><span class="thanks-num">3</span><input id="fThanks3" type="text" placeholder="감사한 일"></div>
+            </div>
+          </div>
+          <div class="note-foot">
+            <span class="save-state" id="saveState" aria-live="polite">입력하면 자동 저장됩니다</span>
+            <div class="note-actions">
+              <button class="btn ghost sm" type="button" id="toLog">지난 기록</button>
+              <button class="btn gold sm" type="button" id="saveBtn">저장</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="col col-b">
+
+      <!-- ═══ 기도제목 ═══ -->
+      <section class="panel" id="panel-prayer" role="tabpanel" aria-label="기도제목과 응답">
+        <div class="panel-head">
+          <div><span class="label">Prayer</span><h2>기도제목 &amp; 응답</h2></div>
+          <span class="panel-date">응답을 기다리는<br>기도를 세어 봅니다</span>
+        </div>
+
+        <div class="counts">
+          <div class="count-pill"><b id="cntActive">0</b><span>기도 중</span></div>
+          <div class="count-pill gold"><b id="cntAnswered">0</b><span>응답됨</span></div>
+        </div>
+
+        <form class="addbox" id="prayerForm" autocomplete="off">
+          <textarea id="prayerText" rows="2" placeholder="기도제목을 적어 주세요"></textarea>
+          <div class="catchips" id="catChips"></div>
+          <div class="addfoot">
+            <span class="err" id="prayerErr" aria-live="polite"></span>
+            <button class="btn primary sm" type="submit">기도제목 추가</button>
+          </div>
+        </form>
+
+        <div class="filters">
+          <div class="chips-scroll" id="catFilter"></div>
+          <div class="seg" id="statusFilter">
+            <button type="button" data-st="all" aria-pressed="true">전체</button>
+            <button type="button" data-st="active" aria-pressed="false">기도 중</button>
+            <button type="button" data-st="answered" aria-pressed="false">응답됨</button>
+          </div>
+        </div>
+
+        <ul class="list" id="prayerList"></ul>
+      </section>
+
+      <!-- ═══ 지난 기록 · 백업 ═══ -->
+      <section class="panel" id="panel-log" role="tabpanel" aria-label="지난 기록과 백업">
+        <div class="panel-head">
+          <div><span class="label">Journal</span><h2>지난 기록</h2></div>
+          <span class="panel-date" id="logCount"></span>
+        </div>
+
+        <div class="log-filters">
+          <select id="monthFilter" aria-label="월 선택"><option value="all">전체 기간</option></select>
+          <input id="logSearch" type="search" placeholder="말씀 · 구절 검색">
+        </div>
+
+        <div class="log-summary" id="logSummary"></div>
+        <ul class="list" id="logList"></ul>
+
+        <section class="card backup">
+          <h3>백업 내보내기</h3>
+          <p>지금까지의 QT 묵상과 기도제목을 파일로 저장합니다. 기기를 바꾸거나 기록을 오래 간직하고 싶을 때 보관해 두세요.</p>
+          <div class="btn-row">
+            <button class="btn ghost sm" type="button" id="exportTxt">TXT로 저장</button>
+            <button class="btn ghost sm" type="button" id="exportJson">JSON으로 저장</button>
+          </div>
+          <p class="fine">기록은 이 기기의 브라우저에 저장됩니다. 브라우저 기록을 삭제하거나 시크릿 모드로 열면 남아 있지 않으니, 중요한 기록은 백업해 두세요.</p>
+        </section>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="appfoot">Paper Moment · 개역한글(1961) 성경 본문 수록</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 365일 개역한글 성구 ────────────────────────────────── */
+  var VERSES = [{"ref":"시편 23:1","text":"여호와는 나의 목자시니 내가 부족함이 없으리로다"},{"ref":"이사야 43:19","text":"보라 내가 새 일을 행하리니 이제 나타낼 것이라 너희가 그것을 알지 못하겠느냐 정녕히 내가 광야에 길과 사막에 강을 내리니"},{"ref":"예레미야 29:11","text":"나 여호와가 말하노라 너희를 향한 나의 생각은 내가 아나니 재앙이 아니라 곧 평안이요 너희 장래에 소망을 주려하는 생각이라"},{"ref":"고린도후서 5:17","text":"그런즉 누구든지 그리스도 안에 있으면 새로운 피조물이라 이전 것은 지나갔으니 보라 새것이 되었도다"},{"ref":"시편 118:24","text":"이 날은 여호와의 정하신 것이라 이 날에 우리가 즐거워하고 기뻐하리로다"},{"ref":"잠언 3:5","text":"너는 마음을 다하여 여호와를 의뢰하고 네 명철을 의지하지 말라"},{"ref":"잠언 3:6","text":"너는 범사에 그를 인정하라 그리하면 네 길을 지도하시리라"},{"ref":"여호수아 1:9","text":"내가 네게 명한 것이 아니냐 마음을 강하게 하고 담대히 하라 두려워 말며 놀라지 말라 네가 어디로 가든지 네 하나님 여호와가 너와 함께 하느니라 하시니라"},{"ref":"이사야 41:10","text":"두려워 말라 내가 너와 함께 함이니라 놀라지 말라 나는 네 하나님이 됨이니라 내가 너를 굳세게 하리라 참으로 너를 도와 주리라 참으로 나의 의로운 오른손으로 너를 붙들리라"},{"ref":"시편 121:2","text":"나의 도움이 천지를 지으신 여호와에게서로다"},{"ref":"빌립보서 4:13","text":"내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라"},{"ref":"로마서 8:28","text":"우리가 알거니와 하나님을 사랑하는 자 곧 그 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라"},{"ref":"시편 37:4","text":"또 여호와를 기뻐하라 저가 네 마음의 소원을 이루어 주시리로다"},{"ref":"마태복음 6:33","text":"너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라"},{"ref":"시편 90:12","text":"우리에게 우리 날 계수함을 가르치사 지혜의 마음을 얻게 하소서"},{"ref":"디모데후서 1:7","text":"하나님이 우리에게 주신 것은 두려워하는 마음이 아니요 오직 능력과 사랑과 근신하는 마음이니"},{"ref":"이사야 40:31","text":"오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리의 날개치며 올라감 같을 것이요 달음박질하여도 곤비치 아니하겠고 걸어가도 피곤치 아니하리로다"},{"ref":"시편 46:1","text":"하나님은 우리의 피난처시요 힘이시니 환난 중에 만날 큰 도움이시라"},{"ref":"히브리서 11:1","text":"믿음은 바라는 것들의 실상이요 보지 못하는 것들의 증거니"},{"ref":"요한복음 14:27","text":"평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라 내가 너희에게 주는 것은 세상이 주는 것 같지 아니하니라 너희는 마음에 근심도 말고 두려워하지도 말라"},{"ref":"시편 119:105","text":"주의 말씀은 내 발에 등이요 내 길에 빛이니이다"},{"ref":"이사야 43:2","text":"네가 물 가운데로 지날 때에 내가 함께할 것이라 강을 건널 때에 물이 너를 침몰치 못할 것이며 네가 불 가운데로 행할 때에 타지도 아니할 것이요 불꽃이 너를 사르지도 못하리니"},{"ref":"시편 32:8","text":"내가 너의 갈 길을 가르쳐 보이고 너를 주목하여 훈계하리로다"},{"ref":"잠언 16:3","text":"너의 행사를 여호와께 맡기라 그리하면 너의 경영하는 것이 이루리라"},{"ref":"시편 62:1","text":"나의 영혼이 잠잠히 하나님만 바람이여 나의 구원이 그에게서 나는도다"},{"ref":"이사야 30:21","text":"너희가 우편으로 치우치든지 좌편으로 치우치든지 네 뒤에서 말 소리가 네 귀에 들려 이르기를 이것이 정로니 너희는 이리로 행하라 할 것이며"},{"ref":"예레미야 33:3","text":"너는 내게 부르짖으라 내가 네게 응답하겠고 네가 알지 못하는 크고 비밀한 일을 네게 보이리라"},{"ref":"시편 27:1","text":"여호와는 나의 빛이요 나의 구원이시니 내가 누구를 두려워하리요 여호와는 내 생명의 능력이시니 내가 누구를 무서워하리요"},{"ref":"마태복음 11:28","text":"수고하고 무거운 짐진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라"},{"ref":"시편 139:5","text":"주께서 나의 전후를 두르시며 내게 안수하셨나이다"},{"ref":"골로새서 3:23","text":"무슨 일을 하든지 마음을 다하여 주께 하듯하고 사람에게 하듯하지 말라"},{"ref":"고린도전서 13:4","text":"사랑은 오래 참고 사랑은 온유하며 투기하는 자가 되지 아니하며 사랑은 자랑하지 아니하며 교만하지 아니하며"},{"ref":"고린도전서 13:7","text":"모든 것을 참으며 모든 것을 믿으며 모든 것을 바라며 모든 것을 견디느니라"},{"ref":"고린도전서 13:13","text":"그런즉 믿음, 소망, 사랑, 이 세 가지는 항상 있을 것인데 그 중에 제일은 사랑이라"},{"ref":"요한일서 4:19","text":"우리가 사랑함은 그가 먼저 우리를 사랑하셨음이라"},{"ref":"요한복음 13:34","text":"새 계명을 너희에게 주노니 서로 사랑하라 내가 너희를 사랑한것 같이 너희도 서로 사랑하라"},{"ref":"요한복음 15:12","text":"내 계명은 곧 내가 너희를 사랑한 것 같이 너희도 서로 사랑하라 하는 이것이니라"},{"ref":"로마서 12:10","text":"형제를 사랑하여 서로 우애하고 존경하기를 서로 먼저 하며"},{"ref":"베드로전서 4:8","text":"무엇보다도 열심으로 서로 사랑할찌니 사랑은 허다한 죄를 덮느니라"},{"ref":"골로새서 3:14","text":"이 모든 것 위에 사랑을 더하라 이는 온전하게 매는 띠니라"},{"ref":"에베소서 4:32","text":"서로 인자하게 하며 불쌍히 여기며 서로 용서하기를 하나님이 그리스도 안에서 너희를 용서하심과 같이 하라"},{"ref":"잠언 17:17","text":"친구는 사랑이 끊이지 아니하고 형제는 위급한 때까지 위하여 났느니라"},{"ref":"전도서 4:9","text":"두 사람이 한 사람보다 나음은 저희가 수고함으로 좋은 상을 얻을 것임이라"},{"ref":"전도서 4:12","text":"한 사람이면 패하겠거니와 두 사람이면 능히 당하나니 삼겹 줄은 쉽게 끊어지지 아니하느니라"},{"ref":"시편 133:1","text":"형제가 연합하여 동거함이 어찌 그리 선하고 아름다운고"},{"ref":"마태복음 22:37","text":"예수께서 가라사대 네 마음을 다하고 목숨을 다하고 뜻을 다하여 주 너의 하나님을 사랑하라 하셨으니"},{"ref":"마태복음 22:39","text":"둘째는 그와 같으니 네 이웃을 네 몸과 같이 사랑하라 하셨으니"},{"ref":"요한일서 4:8","text":"사랑하지 아니하는 자는 하나님을 알지 못하나니 이는 하나님은 사랑이심이라"},{"ref":"요한일서 4:18","text":"사랑 안에 두려움이 없고 온전한 사랑이 두려움을 내어 쫓나니 두려움에는 형벌이 있음이라 두려워하는 자는 사랑 안에서 온전히 이루지 못하였느니라"},{"ref":"데살로니가전서 5:11","text":"그러므로 피차 권면하고 피차 덕을 세우기를 너희가 하는것 같이 하라"},{"ref":"히브리서 10:24","text":"서로 돌아보아 사랑과 선행을 격려하며"},{"ref":"잠언 15:1","text":"유순한 대답은 분노를 쉬게 하여도 과격한 말은 노를 격동하느니라"},{"ref":"에베소서 4:2","text":"모든 겸손과 온유로 하고 오래 참음으로 사랑 가운데서 서로 용납하고"},{"ref":"골로새서 3:13","text":"누가 뉘게 혐의가 있거든 서로 용납하여 피차 용서하되 주께서 너희를 용서하신 것과 같이 너희도 그리하고"},{"ref":"로마서 15:7","text":"이러므로 그리스도께서 우리를 받아 하나님께 영광을 돌리심과 같이 너희도 서로 받으라"},{"ref":"잠언 16:24","text":"선한 말은 꿀송이 같아서 마음에 달고 뼈에 양약이 되느니라"},{"ref":"시편 103:13","text":"아비가 자식을 불쌍히 여김 같이 여호와께서 자기를 경외하는 자를 불쌍히 여기시나니"},{"ref":"마태복음 5:9","text":"화평케 하는 자는 복이 있나니 저희가 하나님의 아들이라 일컬음을 받을 것임이요"},{"ref":"요한복음 14:21","text":"나의 계명을 가지고 지키는 자라야 나를 사랑하는 자니 나를 사랑하는 자는 내 아버지께 사랑을 받을 것이요 나도 그를 사랑하여 그에게 나를 나타내리라"},{"ref":"로마서 6:4","text":"그러므로 우리가 그의 죽으심과 합하여 세례를 받음으로 그와 함께 장사되었나니 이는 아버지의 영광으로 말미암아 그리스도를 죽은 자 가운데서 살리심과 같이 우리로 또한 새 생명 가운데서 행하게 하려 함이니라"},{"ref":"에베소서 2:8","text":"너희가 그 은혜를 인하여 믿음으로 말미암아 구원을 얻었나니 이것이 너희에게서 난 것이 아니요 하나님의 선물이라"},{"ref":"로마서 5:8","text":"우리가 아직 죄인 되었을 때에 그리스도께서 우리를 위하여 죽으심으로 하나님께서 우리에게 대한 자기의 사랑을 확증하셨느니라"},{"ref":"요한일서 1:9","text":"만일 우리가 우리 죄를 자백하면 저는 미쁘시고 의로우사 우리 죄를 사하시며 모든 불의에서 우리를 깨끗케 하실 것이요"},{"ref":"시편 51:10","text":"하나님이여 내 속에 정한 마음을 창조하시고 내 안에 정직한 영을 새롭게 하소서"},{"ref":"이사야 1:18","text":"여호와께서 말씀하시되 오라 우리가 서로 변론하자 너희 죄가 주홍 같을찌라도 눈과 같이 희어질 것이요 진홍 같이 붉을찌라도 양털 같이 되리라"},{"ref":"미가 7:19","text":"다시 우리를 긍휼히 여기셔서 우리의 죄악을 발로 밟으시고 우리의 모든 죄를 깊은 바다에 던지시리이다"},{"ref":"로마서 8:1","text":"그러므로 이제 그리스도 예수 안에 있는 자에게는 결코 정죄함이 없나니"},{"ref":"골로새서 2:12","text":"너희가 세례로 그리스도와 함께 장사한바 되고 또 죽은 자들 가운데서 그를 일으키신 하나님의 역사를 믿음으로 말미암아 그 안에서 함께 일으키심을 받았느니라"},{"ref":"요한복음 11:25","text":"예수께서 가라사대 나는 부활이요 생명이니 나를 믿는 자는 죽어도 살겠고"},{"ref":"요한복음 11:26","text":"무릇 살아서 나를 믿는 자는 영원히 죽지 아니하리니 이것을 네가 믿느냐"},{"ref":"로마서 6:23","text":"죄의 삯은 사망이요 하나님의 은사는 그리스도 예수 우리 주 안에 있는 영생이니라"},{"ref":"고린도전서 15:20","text":"그러나 이제 그리스도께서 죽은 자 가운데서 다시 살아 잠자는 자들의 첫 열매가 되셨도다"},{"ref":"고린도전서 15:55","text":"사망아 너의 이기는 것이 어디 있느냐 사망아 너의 쏘는 것이 어디 있느냐"},{"ref":"고린도전서 15:57","text":"우리 주 예수 그리스도로 말미암아 우리에게 이김을 주시는 하나님께 감사하노니"},{"ref":"베드로전서 1:3","text":"찬송하리로다 우리 주 예수 그리스도의 아버지 하나님이 그 많으신 긍휼대로 예수 그리스도의 죽은 자 가운데서 부활하심으로 말미암아 우리를 거듭나게 하사 산 소망이 있게 하시며"},{"ref":"요한복음 3:16","text":"하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 저를 믿는 자마다 멸망치 않고 영생을 얻게 하려 하심이니라"},{"ref":"요한복음 3:17","text":"하나님이 그 아들을 세상에 보내신 것은 세상을 심판하려 하심이 아니요 저로 말미암아 세상이 구원을 받게하려 하심이라"},{"ref":"로마서 10:9","text":"네가 만일 네 입으로 예수를 주로 시인하며 또 하나님께서 그를 죽은 자 가운데서 살리신 것을 네 마음에 믿으면 구원을 얻으리니"},{"ref":"에베소서 1:7","text":"우리가 그리스도 안에서 그의 은혜의 풍성함을 따라 그의 피로 말미암아 구속 곧 죄 사함을 받았으니"},{"ref":"히브리서 4:16","text":"그러므로 우리가 긍휼하심을 받고 때를 따라 돕는 은혜를 얻기 위하여 은혜의 보좌 앞에 담대히 나아갈 것이니라"},{"ref":"시편 34:18","text":"여호와는 마음이 상한 자에게 가까이 하시고 중심에 통회하는 자를 구원하시는도다"},{"ref":"시편 30:5","text":"그 노염은 잠간이요 그 은총은 평생이로다 저녁에는 울음이 기숙할찌라도 아침에는 기쁨이 오리로다"},{"ref":"이사야 53:5","text":"그가 찔림은 우리의 허물을 인함이요 그가 상함은 우리의 죄악을 인함이라 그가 징계를 받음으로 우리가 평화를 누리고 그가 채찍에 맞음으로 우리가 나음을 입었도다"},{"ref":"이사야 55:7","text":"악인은 그 길을, 불의한 자는 그 생각을 버리고 여호와께로 돌아오라 그리하면 그가 긍휼히 여기시리라 우리 하나님께로 나아오라 그가 널리 용서하시리라"},{"ref":"요한일서 4:10","text":"사랑은 여기 있으니 우리가 하나님을 사랑한 것이 아니요 오직 하나님이 우리를 사랑하사 우리 죄를 위하여 화목제로 그 아들을 보내셨음이니라"},{"ref":"누가복음 15:20","text":"이에 일어나서 아버지께로 돌아가니라 아직도 상거가 먼데 아버지가 저를 보고 측은히 여겨 달려가 목을 안고 입을 맞추니"},{"ref":"에스겔 36:26","text":"또 새 영을 너희 속에 두고 새 마음을 너희에게 주되 너희 육신에서 굳은 마음을 제하고 부드러운 마음을 줄 것이며"},{"ref":"시편 32:5","text":"내가 이르기를 내 허물을 여호와께 자복하리라 하고 주께 내 죄를 아뢰고 내 죄악을 숨기지 아니하였더니 곧 주께서 내 죄의 악을 사하셨나이다(셀라)"},{"ref":"로마서 5:1","text":"그러므로 우리가 믿음으로 의롭다 하심을 얻었은즉 우리 주 예수 그리스도로 말미암아 하나님으로 더불어 화평을 누리자"},{"ref":"디도서 3:5","text":"우리를 구원하시되 우리의 행한바 의로운 행위로 말미암지 아니하고 오직 그의 긍휼하심을 좇아 중생의 씻음과 성령의 새롭게 하심으로 하셨나니"},{"ref":"시편 23:2","text":"그가 나를 푸른 초장에 누이시며 쉴만한 물 가으로 인도하시는도다"},{"ref":"시편 23:4","text":"내가 사망의 음침한 골짜기로 다닐찌라도 해를 두려워하지 않을 것은 주께서 나와 함께 하심이라 주의 지팡이와 막대기가 나를 안위하시나이다"},{"ref":"시편 23:6","text":"나의 평생에 선하심과 인자하심이 정녕 나를 따르리니 내가 여호와의 집에 영원히 거하리로다"},{"ref":"시편 100:3","text":"여호와가 우리 하나님이신줄 너희는 알찌어다 그는 우리를 지으신 자시요 우리는 그의 것이니 그의 백성이요 그의 기르시는 양이로다"},{"ref":"요한복음 10:11","text":"나는 선한 목자라 선한 목자는 양들을 위하여 목숨을 버리거니와"},{"ref":"요한복음 10:27","text":"내 양은 내 음성을 들으며 나는 저희를 알며 저희는 나를 따르느니라"},{"ref":"이사야 40:11","text":"그는 목자 같이 양무리를 먹이시며 어린 양을 그 팔로 모아 품에 안으시며 젖먹이는 암컷들을 온순히 인도하시리로다"},{"ref":"시편 95:7","text":"대저 저는 우리 하나님이시요 우리는 그의 기르시는 백성이며 그 손의 양이라 너희가 오늘날 그 음성 듣기를 원하노라"},{"ref":"에스겔 34:16","text":"그 잃어버린 자를 내가 찾으며 쫓긴 자를 내가 돌아 오게 하며 상한 자를 내가 싸매어 주며 병든 자를 내가 강하게 하려니와 살찐 자와 강한 자는 내가 멸하고 공의대로 그것들을 먹이리라"},{"ref":"시편 145:9","text":"여호와께서는 만유를 선대하시며 그 지으신 모든 것에 긍휼을 베푸시는도다"},{"ref":"마태복음 11:29","text":"나는 마음이 온유하고 겸손하니 나의 멍에를 메고 내게 배우라 그러면 너희 마음이 쉼을 얻으리니"},{"ref":"요한복음 14:1","text":"너희는 마음에 근심하지 말라 하나님을 믿으니 또 나를 믿으라"},{"ref":"요한복음 14:2","text":"내 아버지 집에 거할 곳이 많도다 그렇지 않으면 너희에게 일렀으리라 내가 너희를 위하여 처소를 예비하러 가노니"},{"ref":"요한복음 14:3","text":"가서 너희를 위하여 처소를 예비하면 내가 다시 와서 너희를 내게로 영접하여 나 있는 곳에 너희도 있게 하리라"},{"ref":"시편 4:8","text":"내가 평안히 눕고 자기도 하리니 나를 안전히 거하게 하시는 이는 오직 여호와시니이다"},{"ref":"시편 29:11","text":"여호와께서 자기 백성에게 힘을 주심이여 여호와께서 자기 백성에게 평강의 복을 주시리로다"},{"ref":"이사야 26:3","text":"주께서 심지가 견고한 자를 평강에 평강으로 지키시리니 이는 그가 주를 의뢰함이니이다"},{"ref":"골로새서 3:15","text":"그리스도의 평강이 너희 마음을 주장하게 하라 평강을 위하여 너희가 한 몸으로 부르심을 받았나니 또한 너희는 감사하는 자가 되라"},{"ref":"데살로니가후서 3:16","text":"평강의 주께서 친히 때마다 일마다 너희에게 평강을 주시기를 원하노라 주는 너희 모든 사람과 함께 하실찌어다"},{"ref":"민수기 6:24","text":"여호와는 네게 복을 주시고 너를 지키시기를 원하며"},{"ref":"민수기 6:25","text":"여호와는 그 얼굴로 네게 비취사 은혜 베푸시기를 원하며"},{"ref":"민수기 6:26","text":"여호와는 그 얼굴을 네게로 향하여 드사 평강 주시기를 원하노라 할찌니라 하라"},{"ref":"시편 121:7","text":"여호와께서 너를 지켜 모든 환난을 면케 하시며 또 네 영혼을 지키시리로다"},{"ref":"시편 121:8","text":"여호와께서 너의 출입을 지금부터 영원까지 지키시리로다"},{"ref":"잠언 18:10","text":"여호와의 이름은 견고한 망대라 의인은 그리로 달려가서 안전함을 얻느니라"},{"ref":"시편 18:2","text":"여호와는 나의 반석이시요 나의 요새시요 나를 건지시는 자시요 나의 하나님이시요 나의 피할 바위시요 나의 방패시요 나의 구원의 뿔이시요 나의 산성이시로다"},{"ref":"이사야 25:4","text":"주는 포학자의 기세가 성벽을 충돌하는 폭풍과 같을 때에 빈궁한 자의 보장이시며 환난 당한 빈핍한 자의 보장이시며 폭풍 중에 피난처시며 폭양을 피하는 그늘이 되셨사오니"},{"ref":"시편 31:24","text":"강하고 담대하라 여호와를 바라는 너희들아"},{"ref":"시편 55:22","text":"네 짐을 여호와께 맡겨 버리라 너를 붙드시고 의인의 요동함을 영영히 허락지 아니하시리로다"},{"ref":"마태복음 6:34","text":"그러므로 내일 일을 위하여 염려하지 말라 내일 일은 내일 염려할 것이요 한 날 괴로움은 그날에 족하니라"},{"ref":"시편 118:1","text":"여호와께 감사하라 저는 선하시며 그 인자하심이 영원함이로다"},{"ref":"시편 107:1","text":"여호와께 감사하라 그는 선하시며 그 인자하심이 영원함이로다"},{"ref":"데살로니가전서 5:16","text":"항상 기뻐하라"},{"ref":"데살로니가전서 5:17","text":"쉬지 말고 기도하라"},{"ref":"데살로니가전서 5:18","text":"범사에 감사하라 이는 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라"},{"ref":"시편 103:2","text":"내 영혼아 여호와를 송축하며 그 모든 은택을 잊지 말찌어다"},{"ref":"시편 103:8","text":"여호와는 자비로우시며 은혜로우시며 노하기를 더디 하시며 인자하심이 풍부하시도다"},{"ref":"시편 136:1","text":"여호와께 감사하라 그는 선하시며 그 인자하심이 영원함이로다"},{"ref":"시편 8:1","text":"여호와 우리 주여 주의 이름이 온 땅에 어찌 그리 아름다운지요 주의 영광을 하늘 위에 두셨나이다"},{"ref":"시편 19:1","text":"하늘이 하나님의 영광을 선포하고 궁창이 그 손으로 하신 일을 나타내는도다"},{"ref":"창세기 1:1","text":"태초에 하나님이 천지를 창조하시니라"},{"ref":"창세기 1:27","text":"하나님이 자기 형상 곧 하나님의 형상대로 사람을 창조하시되 남자와 여자를 창조하시고"},{"ref":"창세기 1:31","text":"하나님이 그 지으신 모든 것을 보시니 보시기에 심히 좋았더라 저녁이 되며 아침이 되니 이는 여섯째 날이니라"},{"ref":"시편 24:1","text":"땅과 거기 충만한 것과 세계와 그 중에 거하는 자가 다 여호와의 것이로다"},{"ref":"느헤미야 8:10","text":"느헤미야가 또 이르기를 너희는 가서 살진 것을 먹고 단 것을 마시되 예비치 못한 자에게는 너희가 나누어 주라 이 날은 우리 주의 성일이니 근심하지 말라 여호와를 기뻐하는 것이 너희의 힘이니라 하고"},{"ref":"시편 16:11","text":"주께서 생명의 길로 내게 보이시리니 주의 앞에는 기쁨이 충만하고 주의 우편에는 영원한 즐거움이 있나이다"},{"ref":"요한복음 15:11","text":"내가 이것을 너희에게 이름은 내 기쁨이 너희 안에 있어 너희 기쁨을 충만하게 하려함이니라"},{"ref":"시편 126:3","text":"여호와께서 우리를 위하여 대사를 행하셨으니 우리는 기쁘도다"},{"ref":"시편 92:1","text":"지존자여 십현금과 비파와 수금의 정숙한 소리로 여호와께 감사하며 주의 이름을 찬양하며 아침에 주의 인자하심을 나타내며 밤마다 주의 성실하심을 베풂이 좋으니이다"},{"ref":"시편 34:1","text":"내가 여호와를 항상 송축함이여 그를 송축함이 내 입에 계속하리로다"},{"ref":"시편 150:6","text":"호흡이 있는 자마다 여호와를 찬양할찌어다 할렐루야"},{"ref":"이사야 12:2","text":"보라 하나님은 나의 구원이시라 내가 의뢰하고 두려움이 없으리니 주 여호와는 나의 힘이시며 나의 노래시며 나의 구원이심이라"},{"ref":"하박국 3:18","text":"나는 여호와를 인하여 즐거워하며 나의 구원의 하나님을 인하여 기뻐하리로다"},{"ref":"시편 65:11","text":"주의 은택으로 년사에 관 씌우시니 주의 길에는 기름이 떨어지며"},{"ref":"시편 104:33","text":"나의 평생에 여호와께 노래하며 나의 생존한 동안 내 하나님을 찬양하리로다"},{"ref":"잠언 17:22","text":"마음의 즐거움은 양약이라도 심령의 근심은 뼈로 마르게 하느니라"},{"ref":"전도서 3:11","text":"하나님이 모든 것을 지으시되 때를 따라 아름답게 하셨고 또 사람에게 영원을 사모하는 마음을 주셨느니라 그러나 하나님의 하시는 일의 시종을 사람으로 측량할 수 없게 하셨도다"},{"ref":"시편 28:7","text":"여호와는 나의 힘과 나의 방패시니 내 마음이 저를 의지하여 도움을 얻었도다 그러므로 내 마음이 크게 기뻐하며 내 노래로 저를 찬송하리로다"},{"ref":"시편 33:1","text":"너희 의인들아 여호와를 즐거워하라 찬송은 정직한 자의 마땅히 할바로다"},{"ref":"시편 47:1","text":"너희 만민들아 손바닥을 치고 즐거운 소리로 하나님께 외칠찌어다"},{"ref":"시편 66:20","text":"하나님을 찬송하리로다 저가 내 기도를 물리치지 아니하시고 그 인자하심을 내게서 거두지도 아니하셨도다"},{"ref":"시편 1:1","text":"복 있는 사람은 악인의 꾀를 좇지 아니하며 죄인의 길에 서지 아니하며 오만한 자의 자리에 앉지 아니하고"},{"ref":"시편 1:2","text":"오직 여호와의 율법을 즐거워하여 그 율법을 주야로 묵상하는 자로다"},{"ref":"시편 1:3","text":"저는 시냇가에 심은 나무가 시절을 좇아 과실을 맺으며 그 잎사귀가 마르지 아니함 같으니 그 행사가 다 형통하리로다"},{"ref":"시편 119:9","text":"청년이 무엇으로 그 행실을 깨끗케 하리이까 주의 말씀을 따라 삼갈 것이니이다"},{"ref":"시편 119:11","text":"내가 주께 범죄치 아니하려 하여 주의 말씀을 내 마음에 두었나이다"},{"ref":"시편 119:130","text":"주의 말씀을 열므로 우둔한 자에게 비취어 깨닫게 하나이다"},{"ref":"잠언 1:7","text":"여호와를 경외하는 것이 지식의 근본이어늘 미련한 자는 지혜와 훈계를 멸시하느니라"},{"ref":"잠언 2:6","text":"대저 여호와는 지혜를 주시며 지식과 명철을 그 입에서 내심이며"},{"ref":"잠언 4:23","text":"무릇 지킬만한 것보다 더욱 네 마음을 지키라 생명의 근원이 이에서 남이니라"},{"ref":"잠언 9:10","text":"여호와를 경외하는 것이 지혜의 근본이요 거룩하신 자를 아는 것이 명철이니라"},{"ref":"잠언 11:2","text":"교만이 오면 욕도 오거니와 겸손한 자에게는 지혜가 있느니라"},{"ref":"잠언 12:18","text":"혹은 칼로 찌름 같이 함부로 말하거니와 지혜로운 자의 혀는 양약 같으니라"},{"ref":"잠언 15:23","text":"사람은 그 입의 대답으로 말미암아 기쁨을 얻나니 때에 맞은 말이 얼마나 아름다운고"},{"ref":"잠언 16:9","text":"사람이 마음으로 자기의 길을 계획할지라도 그 걸음을 인도하는 자는 여호와시니라"},{"ref":"잠언 22:6","text":"마땅히 행할 길을 아이에게 가르치라 그리하면 늙어도 그것을 떠나지 아니하리라"},{"ref":"잠언 27:17","text":"철이 철을 날카롭게 하는 것 같이 사람이 그 친구의 얼굴을 빛나게 하느니라"},{"ref":"전도서 12:13","text":"일의 결국을 다 들었으니 하나님을 경외하고 그 명령을 지킬찌어다 이것이 사람의 본분이니라"},{"ref":"야고보서 1:5","text":"너희 중에 누구든지 지혜가 부족하거든 모든 사람에게 후히 주시고 꾸짖지 아니하시는 하나님께 구하라 그리하면 주시리라"},{"ref":"야고보서 1:22","text":"너희는 도를 행하는 자가 되고 듣기만 하여 자신을 속이는 자가 되지말라"},{"ref":"야고보서 3:17","text":"오직 위로부터 난 지혜는 첫째 성결하고 다음에 화평하고 관용하고 양순하며 긍휼과 선한 열매가 가득하고 편벽과 거짓이 없나니"},{"ref":"베드로후서 3:18","text":"오직 우리 주 곧 구주 예수 그리스도의 은혜와 저를 아는 지식에서 자라 가라 영광이 이제와 영원한 날까지 저에게 있을찌어다"},{"ref":"히브리서 4:12","text":"하나님의 말씀은 살았고 운동력이 있어 좌우에 날선 어떤 검보다도 예리하여 혼과 영과 및 관절과 골수를 찔러 쪼개기까지 하며 또 마음의 생각과 뜻을 감찰하나니"},{"ref":"마태복음 4:4","text":"예수께서 대답하여 가라사대 기록되었으되 사람이 떡으로만 살것이 아니요 하나님의 입으로 나오는 모든 말씀으로 살 것이라 하였느니라 하시니"},{"ref":"요한복음 8:32","text":"진리를 알찌니 진리가 너희를 자유케 하리라"},{"ref":"요한복음 17:17","text":"저희를 진리로 거룩하게 하옵소서 아버지의 말씀은 진리니이다"},{"ref":"골로새서 3:16","text":"그리스도의 말씀이 너희 속에 풍성히 거하여 모든 지혜로 피차 가르치며 권면하고 시와 찬미와 신령한 노래를 부르며 마음에 감사함으로 하나님을 찬양하고"},{"ref":"시편 37:30","text":"의인의 입은 지혜를 말하고 그 혀는 공의를 이르며"},{"ref":"잠언 3:13","text":"지혜를 얻은 자와 명철을 얻은 자는 복이 있나니"},{"ref":"잠언 8:11","text":"대저 지혜는 진주보다 나으므로 무릇 원하는 것을 이에 비교할 수 없음이니라"},{"ref":"잠언 19:21","text":"사람의 마음에는 많은 계획이 있어도 오직 여호와의 뜻이 완전히 서리라"},{"ref":"로마서 5:3","text":"다만 이뿐 아니라 우리가 환난 중에도 즐거워하나니 이는 환난은 인내를,"},{"ref":"로마서 5:4","text":"인내는 연단을, 연단은 소망을 이루는 줄 앎이로다"},{"ref":"로마서 5:5","text":"소망이 부끄럽게 아니함은 우리에게 주신 성령으로 말미암아 하나님의 사랑이 우리 마음에 부은바 됨이니"},{"ref":"야고보서 1:2","text":"내 형제들아 너희가 여러가지 시험을 만나거든 온전히 기쁘게 여기라"},{"ref":"야고보서 1:3","text":"이는 너희 믿음의 시련이 인내를 만들어 내는줄 너희가 앎이라"},{"ref":"야고보서 1:4","text":"인내를 온전히 이루라 이는 너희로 온전하고 구비하여 조금도 부족함이 없게 하려 함이라"},{"ref":"야고보서 1:12","text":"시험을 참는 자는 복이 있도다 이것에 옳다 인정하심을 받은 후에 주께서 자기를 사랑하는 자들에게 약속하신 생명의 면류관을 얻을 것임이니라"},{"ref":"히브리서 12:1","text":"이러므로 우리에게 구름 같이 둘러싼 허다한 증인들이 있으니 모든 무거운 것과 얽매이기 쉬운 죄를 벗어 버리고 인내로써 우리 앞에 당한 경주를 경주하며"},{"ref":"히브리서 12:2","text":"믿음의 주요 또 온전케 하시는 이인 예수를 바라보자 저는 그 앞에 있는 즐거움을 위하여 십자가를 참으사 부끄러움을 개의치 아니하시더니 하나님 보좌 우편에 앉으셨느니라"},{"ref":"히브리서 12:11","text":"무릇 징계가 당시에는 즐거워 보이지 않고 슬퍼 보이나 후에 그로 말미암아 연달한 자에게는 의의 평강한 열매를 맺나니"},{"ref":"갈라디아서 6:9","text":"우리가 선을 행하되 낙심하지 말찌니 피곤하지 아니하면 때가 이르매 거두리라"},{"ref":"고린도후서 4:16","text":"그러므로 우리가 낙심하지 아니하노니 겉사람은 후패하나 우리의 속은 날로 새롭도다"},{"ref":"고린도후서 4:17","text":"우리의 잠시 받는 환난의 경한 것이 지극히 크고 영원한 영광의 중한 것을 우리에게 이루게 함이니"},{"ref":"고린도후서 4:18","text":"우리의 돌아보는 것은 보이는 것이 아니요 보이지 않는 것이니 보이는 것은 잠간이요 보이지 않는 것은 영원함이니라"},{"ref":"고린도후서 12:9","text":"내게 이르시기를 내 은혜가 네게 족하도다 이는 내 능력이 약한데서 온전하여짐이라 하신지라 이러므로 도리어 크게 기뻐함으로 나의 여러 약한 것들에 대하여 자랑하리니 이는 그리스도의 능력으로 내게 머물게 하려함이라"},{"ref":"이사야 40:29","text":"피곤한 자에게는 능력을 주시며 무능한 자에게는 힘을 더하시나니"},{"ref":"이사야 40:30","text":"소년이라도 피곤하며 곤비하며 장정이라도 넘어지며 자빠지되"},{"ref":"시편 40:1","text":"내가 여호와를 기다리고 기다렸더니 귀를 기울이사 나의 부르짖음을 들으셨도다"},{"ref":"시편 40:2","text":"나를 기가 막힐 웅덩이와 수렁에서 끌어 올리시고 내 발을 반석 위에 두사 내 걸음을 견고케 하셨도다"},{"ref":"시편 42:11","text":"내 영혼아 네가 어찌하여 낙망하며 어찌하여 내 속에서 불안하여 하는고 너는 하나님을 바라라 나는 내 얼굴을 도우시는 내 하나님을 오히려 찬송하리로다"},{"ref":"시편 62:8","text":"백성들아 시시로 저를 의지하고 그 앞에 마음을 토하라 하나님은 우리의 피난처시로다(셀라)"},{"ref":"로마서 8:18","text":"생각건대 현재의 고난은 장차 우리에게 나타날 영광과 족히 비교할 수 없도다"},{"ref":"로마서 8:24","text":"우리가 소망으로 구원을 얻었으매 보이는 소망이 소망이 아니니 보는 것을 누가 바라리요"},{"ref":"로마서 8:25","text":"만일 우리가 보지 못하는 것을 바라면 참음으로 기다릴찌니라"},{"ref":"베드로전서 5:7","text":"너희 염려를 다 주께 맡겨 버리라 이는 저가 너희를 권고하심이니라"},{"ref":"베드로전서 5:10","text":"모든 은혜의 하나님 곧 그리스도 안에서 너희를 부르사 자기의 영원한 영광에 들어가게 하신 이가 잠간 고난을 받은 너희를 친히 온전케 하시며 굳게 하시며 강하게 하시며 터를 견고케 하시리라"},{"ref":"시편 30:11","text":"주께서 나의 슬픔을 변하여 춤이 되게 하시며 나의 베옷을 벗기고 기쁨으로 띠 띠우셨나이다"},{"ref":"예레미야 17:7","text":"그러나 무릇 여호와를 의지하며 여호와를 의뢰하는 그 사람은 복을 받을 것이라"},{"ref":"예레미야 17:8","text":"그는 물가에 심기운 나무가 그 뿌리를 강변에 뻗치고 더위가 올찌라도 두려워 아니하며 그 잎이 청청하며 가무는 해에도 걱정이 없고 결실이 그치지 아니함 같으리라"},{"ref":"예레미야애가 3:22","text":"여호와의 자비와 긍휼이 무궁하시므로 우리가 진멸되지 아니함이니이다"},{"ref":"예레미야애가 3:23","text":"이것이 아침마다 새로우니 주의 성실이 크도소이다"},{"ref":"마태복음 6:6","text":"너는 기도할 때에 네 골방에 들어가 문을 닫고 은밀한 중에 계신 네 아버지께 기도하라 은밀한 중에 보시는 네 아버지께서 갚으시리라"},{"ref":"마태복음 6:7","text":"또 기도할 때에 이방인과 같이 중언부언하지 말라 저희는 말을 많이 하여야 들으실줄 생각하느니라"},{"ref":"마태복음 6:9","text":"그러므로 너희는 이렇게 기도하라 하늘에 계신 우리 아버지여 이름이 거룩히 여김을 받으시오며"},{"ref":"마태복음 7:7","text":"구하라 그러면 너희에게 주실 것이요 찾으라 그러면 찾을 것이요 문을 두드리라 그러면 너희에게 열릴 것이니"},{"ref":"마태복음 7:8","text":"구하는 이마다 얻을 것이요 찾는 이가 찾을 것이요 두드리는 이에게 열릴 것이니라"},{"ref":"요한복음 14:13","text":"너희가 내 이름으로 무엇을 구하든지 내가 시행하리니 이는 아버지로 하여금 아들을 인하여 영광을 얻으시게 하려 함이라"},{"ref":"요한복음 15:7","text":"너희가 내 안에 거하고 내 말이 너희 안에 거하면 무엇이든지 원하는대로 구하라 그리하면 이루리라"},{"ref":"요한일서 5:14","text":"그를 향하여 우리의 가진바 담대한 것이 이것이니 그의 뜻대로 무엇을 구하면 들으심이라"},{"ref":"야고보서 5:16","text":"이러므로 너희 죄를 서로 고하며 병 낫기를 위하여 서로 기도하라 의인의 간구는 역사하는 힘이 많으니라"},{"ref":"빌립보서 4:6","text":"아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라"},{"ref":"빌립보서 4:7","text":"그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라"},{"ref":"시편 66:18","text":"내가 내 마음에 죄악을 품으면 주께서 듣지 아니하시리라"},{"ref":"시편 141:2","text":"나의 기도가 주의 앞에 분향함과 같이 되며 나의 손 드는 것이 저녁 제사 같이 되게 하소서"},{"ref":"시편 19:14","text":"나의 반석이시요 나의 구속자이신 여호와여 내 입의 말과 마음의 묵상이 주의 앞에 열납되기를 원하나이다"},{"ref":"시편 63:1","text":"하나님이여 주는 나의 하나님이시라 내가 간절히 주를 찾되 물이 없어 마르고 곤핍한 땅에서 내 영혼이 주를 갈망하며 내 육체가 주를 앙모하나이다"},{"ref":"시편 27:4","text":"내가 여호와께 청하였던 한 가지 일 곧 그것을 구하리니 곧 나로 내 생전에 여호와의 집에 거하여 여호와의 아름다움을 앙망하며 그 전에서 사모하게 하실 것이라"},{"ref":"시편 84:10","text":"주의 궁정에서 한 날이 다른 곳에서 천날보다 나은즉 악인의 장막에 거함보다 내 하나님 문지기로 있는 것이 좋사오니"},{"ref":"시편 42:1","text":"하나님이여 사슴이 시냇물을 찾기에 갈급함 같이 내 영혼이 주를 찾기에 갈급하니이다"},{"ref":"시편 130:5","text":"나 곧 내 영혼이 여호와를 기다리며 내가 그 말씀을 바라는도다"},{"ref":"예레미야 29:12","text":"너희는 내게 부르짖으며 와서 내게 기도하면 내가 너희를 들을 것이요"},{"ref":"예레미야 29:13","text":"너희가 전심으로 나를 찾고 찾으면 나를 만나리라"},{"ref":"역대하 7:14","text":"내 이름으로 일컫는 내 백성이 그 악한 길에서 떠나 스스로 겸비하고 기도하여 내 얼굴을 구하면 내가 하늘에서 듣고 그 죄를 사하고 그 땅을 고칠찌라"},{"ref":"요한복음 16:24","text":"지금까지는 너희가 내 이름으로 아무 것도 구하지 아니하였으나 구하라 그리하면 받으리니 너희 기쁨이 충만하리라"},{"ref":"골로새서 4:2","text":"기도를 항상 힘쓰고 기도에 감사함으로 깨어 있으라"},{"ref":"에베소서 6:18","text":"모든 기도와 간구로 하되 무시로 성령 안에서 기도하고 이를 위하여 깨어 구하기를 항상 힘쓰며 여러 성도를 위하여 구하고"},{"ref":"시편 5:3","text":"여호와여 아침에 주께서 나의 소리를 들으시리니 아침에 내가 주께 기도하고 바라리이다"},{"ref":"시편 55:17","text":"저녁과 아침과 정오에 내가 근심하여 탄식하리니 여호와께서 내 소리를 들으시리로다"},{"ref":"시편 131:2","text":"실로 내가 내 심령으로 고요하고 평온케 하기를 젖뗀 아이가 그 어미 품에 있음 같게 하였나니 내 중심이 젖 뗀 아이와 같도다"},{"ref":"이사야 30:15","text":"주 여호와 이스라엘의 거룩하신 자가 말씀하시되 너희가 돌이켜 안연히 처하여야 구원을 얻을 것이요 잠잠하고 신뢰하여야 힘을 얻을 것이어늘 너희가 원치 아니하고"},{"ref":"마가복음 1:35","text":"새벽 오히려 미명에 예수께서 일어나 나가 한적한 곳으로 가사 거기서 기도하시더니"},{"ref":"누가복음 18:1","text":"항상 기도하고 낙망치 말아야 될 것을 저희에게 비유로 하여"},{"ref":"시편 65:10","text":"주께서 밭고랑에 물을 넉넉히 대사 그 이랑을 평평하게 하시며 또 단 비로 부드럽게 하시고 그 싹에 복 주시나이다"},{"ref":"시편 67:6","text":"땅이 그 소산을 내었도다 하나님 곧 우리 하나님이 우리에게 복을 주시리로다"},{"ref":"시편 85:12","text":"여호와께서 좋은 것을 주시리니 우리 땅이 그 산물을 내리로다"},{"ref":"신명기 8:3","text":"너를 낮추시며 너로 주리게 하시며 또 너도 알지 못하며 네 열조도 알지 못하던 만나를 네게 먹이신것은 사람이 떡으로만 사는 것이 아니요 여호와의 입에서 나오는 모든 말씀으로 사는 줄을 너로 알게하려 하심이니라"},{"ref":"신명기 8:18","text":"네 하나님 여호와를 기억하라 그가 네게 재물 얻을 능을 주셨음이라 이같이 하심은 네 열조에게 맹세하신 언약을 오늘과 같이 이루려 하심이니라"},{"ref":"신명기 28:12","text":"여호와께서 너를 위하여 하늘의 아름다운 보고를 열으사 네 땅에 때를 따라 비를 내리시고 네 손으로 하는 모든 일에 복을 주시리니 네가 많은 민족에게 꾸어줄찌라도 너는 꾸지 아니할 것이요"},{"ref":"레위기 23:22","text":"너희 땅의 곡물을 벨 때에 밭 모퉁이까지 다 베지 말며 떨어진 것을 줍지 말고 너는 그것을 가난한 자와 객을 위하여 버려 두라 나는 너희 하나님 여호와니라"},{"ref":"룻기 2:12","text":"여호와께서 네 행한 일을 보응하시기를 원하며 이스라엘의 하나님 여호와께서 그 날개 아래 보호를 받으러 온 네게 온전한 상 주시기를 원하노라"},{"ref":"시편 126:5","text":"눈물을 흘리며 씨를 뿌리는 자는 기쁨으로 거두리로다"},{"ref":"시편 126:6","text":"울며 씨를 뿌리러 나가는 자는 정녕 기쁨으로 그 단을 가지고 돌아오리로다"},{"ref":"갈라디아서 6:7","text":"스스로 속이지 말라 하나님은 만홀히 여김을 받지 아니하시나니 사람이 무엇으로 심든지 그대로 거두리라"},{"ref":"갈라디아서 6:8","text":"자기의 육체를 위하여 심는 자는 육체로부터 썩어진 것을 거두고 성령을 위하여 심는 자는 성령으로부터 영생을 거두리라"},{"ref":"고린도후서 8:9","text":"우리 주 예수 그리스도의 은혜를 너희가 알거니와 부요하신 자로서 너희를 위하여 가난하게 되심은 그의 가난함을 인하여 너희로 부요케 하려 하심이니라"},{"ref":"고린도후서 9:6","text":"이것이 곧 적게 심는 자는 적게 거두고 많이 심는 자는 많이 거둔다 하는 말이로다"},{"ref":"고린도후서 9:7","text":"각각 그 마음에 정한대로 할 것이요 인색함으로나 억지로 하지 말찌니 하나님은 즐겨 내는 자를 사랑하시느니라"},{"ref":"고린도후서 9:8","text":"하나님이 능히 모든 은혜를 너희에게 넘치게 하시나니 이는 너희로 모든 일에 항상 모든 것이 넉넉하여 모든 착한 일을 넘치게 하게 하려 하심이라"},{"ref":"빌립보서 1:6","text":"너희 속에 착한 일을 시작하신 이가 그리스도 예수의 날까지 이루실 줄을 우리가 확신하노라"},{"ref":"골로새서 1:10","text":"주께 합당히 행하여 범사에 기쁘시게 하고 모든 선한 일에 열매를 맺게 하시며 하나님을 아는 것에 자라게 하시고"},{"ref":"골로새서 2:7","text":"그 안에 뿌리를 박으며 세움을 입어 교훈을 받은대로 믿음에 굳게 서서 감사함을 넘치게 하라"},{"ref":"에베소서 4:15","text":"오직 사랑 안에서 참된 것을 하여 범사에 그에게까지 자랄찌라 그는 머리니 곧 그리스도라"},{"ref":"베드로후서 1:5","text":"이러므로 너희가 더욱 힘써 너희 믿음에 덕을, 덕에 지식을,"},{"ref":"베드로후서 1:8","text":"이런 것이 너희에게 있어 흡족한즉 너희로 우리 주 예수 그리스도를 알기에 게으르지 않고 열매 없는 자가 되지 않게 하려니와"},{"ref":"시편 92:12","text":"의인은 종려나무 같이 번성하며 레바논의 백향목 같이 발육하리로다"},{"ref":"시편 92:14","text":"늙어도 결실하며 진액이 풍족하고 빛이 청청하여"},{"ref":"이사야 58:11","text":"나 여호와가 너를 항상 인도하여 마른 곳에서도 네 영혼을 만족케 하며 네 뼈를 견고케 하리니 너는 물 댄 동산 같겠고 물이 끊어지지 아니하는 샘 같을 것이라"},{"ref":"호세아 6:3","text":"그러므로 우리가 여호와를 알자 힘써 여호와를 알자 그의 나오심은 새벽 빛 같이 일정하니 비와 같이, 땅을 적시는 늦은 비와 같이 우리에게 임하시리라 하리라"},{"ref":"마태복음 13:23","text":"좋은 땅에 뿌리웠다는 것은 말씀을 듣고 깨닫는 자니 결실하여 혹 백배, 혹 육십배, 혹 삼십배가 되느니라 하시더라"},{"ref":"마가복음 4:28","text":"땅이 스스로 열매를 맺되 처음에는 싹이요 다음에는 이삭이요 그 다음에는 이삭에 충실한 곡식이라"},{"ref":"요한복음 12:24","text":"내가 진실로 진실로 너희에게 이르노니 한 알의 밀이 땅에 떨어져 죽지 아니하면 한 알 그대로 있고 죽으면 많은 열매를 맺느니라"},{"ref":"시편 104:14","text":"저가 가축을 위한 풀과 사람의 소용을 위한 채소를 자라게 하시며 땅에서 식물이 나게 하시고"},{"ref":"미가 6:8","text":"사람아 주께서 선한 것이 무엇임을 네게 보이셨나니 여호와께서 네게 구하시는 것이 오직 공의를 행하며 인자를 사랑하며 겸손히 네 하나님과 함께 행하는 것이 아니냐"},{"ref":"빌립보서 2:3","text":"아무 일에든지 다툼이나 허영으로 하지 말고 오직 겸손한 마음으로 각각 자기보다 남을 낫게 여기고"},{"ref":"빌립보서 2:5","text":"너희 안에 이 마음을 품으라 곧 그리스도 예수의 마음이니"},{"ref":"빌립보서 2:7","text":"오히려 자기를 비어 종의 형체를 가져 사람들과 같이 되었고"},{"ref":"마태복음 20:28","text":"인자가 온것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고 자기 목숨을 많은 사람의 대속물로 주려 함이니라"},{"ref":"마태복음 25:40","text":"임금이 대답하여 가라사대 내가 진실로 너희에게 이르노니 너희가 여기 내 형제 중에 지극히 작은 자 하나에게 한 것이 곧 내게 한 것이니라 하시고"},{"ref":"마가복음 10:45","text":"인자의 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고 자기 목숨을 많은 사람의 대속물로 주려 함이니라"},{"ref":"요한복음 13:14","text":"내가 주와 또는 선생이 되어 너희 발을 씻겼으니 너희도 서로 발을 씻기는 것이 옳으니라"},{"ref":"요한복음 13:15","text":"내가 너희에게 행한것 같이 너희도 행하게 하려하여 본을 보였노라"},{"ref":"갈라디아서 5:13","text":"형제들아 너희가 자유를 위하여 부르심을 입었으나 그러나 그 자유로 육체의 기회를 삼지 말고 오직 사랑으로 서로 종노릇하라"},{"ref":"베드로전서 4:10","text":"각각 은사를 받은대로 하나님의 각양 은혜를 맡은 선한 청지기 같이 서로 봉사하라"},{"ref":"로마서 12:6","text":"우리에게 주신 은혜대로 받은 은사가 각각 다르니 혹 예언이면 믿음의 분수대로,"},{"ref":"로마서 12:11","text":"부지런하여 게으르지 말고 열심을 품고 주를 섬기라"},{"ref":"고린도전서 12:27","text":"너희는 그리스도의 몸이요 지체의 각 부분이라"},{"ref":"에베소서 2:10","text":"우리는 그의 만드신바라 그리스도 예수 안에서 선한 일을 위하여 지으심을 받은 자니 이 일은 하나님이 전에 예비하사 우리로 그 가운데서 행하게 하려 하심이니라"},{"ref":"에베소서 4:1","text":"그러므로 주 안에서 갇힌 내가 너희를 권하노니 너희가 부르심을 입은 부름에 합당하게 행하여"},{"ref":"골로새서 3:17","text":"또 무엇을 하든지 말에나 일에나 다 주 예수의 이름으로 하고 그를 힘입어 하나님 아버지께 감사하라"},{"ref":"골로새서 3:24","text":"이는 유업의 상을 주께 받을줄 앎이니 너희는 주 그리스도를 섬기느니라"},{"ref":"디모데후서 4:2","text":"너는 말씀을 전파하라 때를 얻든지 못 얻든지 항상 힘쓰라 범사에 오래 참음과 가르침으로 경책하며 경계하며 권하라"},{"ref":"디모데전서 4:12","text":"누구든지 네 연소함을 업신여기지 못하게 하고 오직 말과 행실과 사랑과 믿음과 정절에 대하여 믿는 자에게 본이 되어"},{"ref":"잠언 11:25","text":"구제를 좋아하는 자는 풍족하여질 것이요 남을 윤택하게 하는 자는 윤택하여지리라"},{"ref":"잠언 22:9","text":"선한 눈을 가진 자는 복을 받으리니 이는 양식을 가난한 자에게 줌이니라"},{"ref":"이사야 6:8","text":"내가 또 주의 목소리를 들은즉 이르시되 내가 누구를 보내며 누가 우리를 위하여 갈꼬 그 때에 내가 가로되 내가 여기 있나이다 나를 보내소서"},{"ref":"마태복음 5:16","text":"이같이 너희 빛을 사람 앞에 비취게 하여 저희로 너희 착한 행실을 보고 하늘에 계신 너희 아버지께 영광을 돌리게 하라"},{"ref":"마태복음 28:19","text":"그러므로 너희는 가서 모든 족속으로 제자를 삼아 아버지와 아들과 성령의 이름으로 세례를 주고"},{"ref":"마태복음 28:20","text":"내가 너희에게 분부한 모든 것을 가르쳐 지키게 하라 볼찌어다 내가 세상 끝날까지 너희와 항상 함께 있으리라 하시니라"},{"ref":"사도행전 1:8","text":"오직 성령이 너희에게 임하시면 너희가 권능을 받고 예루살렘과 온 유대와 사마리아와 땅 끝까지 이르러 내 증인이 되리라 하시니라"},{"ref":"사도행전 20:35","text":"범사에 너희에게 모본을 보였노니 곧 이같이 수고하여 약한 사람들을 돕고 또 주 예수의 친히 말씀하신바 주는 것이 받는 것보다 복이 있다 하심을 기억하여야 할찌니라"},{"ref":"로마서 1:16","text":"내가 복음을 부끄러워하지 아니하노니 이 복음은 모든 믿는 자에게 구원을 주시는 하나님의 능력이 됨이라 첫째는 유대인에게요 또한 헬라인에게로다"},{"ref":"고린도전서 15:58","text":"그러므로 내 사랑하는 형제들아 견고하며 흔들리지 말며 항상 주의 일에 더욱 힘쓰는 자들이 되라 이는 너희 수고가 주 안에서 헛되지 않은 줄을 앎이니라"},{"ref":"시편 90:17","text":"주 우리 하나님의 은총을 우리에게 임하게 하사 우리 손의 행사를 우리에게 견고케 하소서 우리 손의 행사를 견고케 하소서"},{"ref":"시편 100:4","text":"감사함으로 그 문에 들어가며 찬송함으로 그 궁정에 들어가서 그에게 감사하며 그 이름을 송축할찌어다"},{"ref":"시편 100:5","text":"대저 여호와는 선하시니 그 인자하심이 영원하고 그 성실하심이 대대에 미치리로다"},{"ref":"시편 116:12","text":"여호와께서 내게 주신 모든 은혜를 무엇으로 보답할꼬"},{"ref":"시편 103:1","text":"내 영혼아 여호와를 송축하라 내 속에 있는 것들아 다 그 성호를 송축하라"},{"ref":"시편 34:8","text":"너희는 여호와의 선하심을 맛보아 알찌어다 그에게 피하는 자는 복이 있도다"},{"ref":"시편 73:28","text":"하나님께 가까이 함이 내게 복이라 내가 주 여호와를 나의 피난처로 삼아 주의 모든 행사를 전파하리이다"},{"ref":"시편 9:1","text":"내가 전심으로 여호와께 감사하오며 주의 모든 기사를 전하리이다"},{"ref":"시편 86:12","text":"주 나의 하나님이여 내가 전심으로 주를 찬송하고 영영토록 주의 이름에 영화를 돌리오리니"},{"ref":"시편 105:1","text":"여호와께 감사하며 그 이름을 불러 아뢰며 그 행사를 만민 중에 알게 할찌어다"},{"ref":"시편 111:1","text":"할렐루야, 내가 정직한 자의 회와 공회 중에서 전심으로 여호와께 감사하리로다"},{"ref":"시편 138:1","text":"내가 전심으로 주께 감사하며 신들 앞에서 주께 찬양하리이다"},{"ref":"시편 145:1","text":"왕이신 나의 하나님이여 내가 주를 높이고 영원히 주의 이름을 송축하리이다"},{"ref":"시편 146:2","text":"나의 생전에 여호와를 찬양하며 나의 평생에 내 하나님을 찬송하리로다"},{"ref":"시편 59:16","text":"나는 주의 힘을 노래하며 아침에 주의 인자하심을 높이 부르오리니 주는 나의 산성이시며 나의 환난 날에 피난처심이니이다"},{"ref":"시편 71:15","text":"내가 측량할 수 없는 주의 의와 구원을 내 입으로 종일 전하리이다"},{"ref":"시편 89:1","text":"내가 여호와의 인자하심을 영원히 노래하며 주의 성실하심을 내 입으로 대대에 알게 하리이다"},{"ref":"이사야 63:7","text":"내가 여호와께서 우리에게 베푸신 모든 자비와 그 찬송을 말하며 그 긍휼을 따라, 그 많은 자비를 따라 이스라엘 집에 베푸신 큰 은총을 말하리라"},{"ref":"예레미야애가 3:24","text":"내 심령에 이르기를 여호와는 나의 기업이시니 그러므로 내가 저를 바라리라 하도다"},{"ref":"빌립보서 4:11","text":"내가 궁핍하므로 말하는 것이 아니라 어떠한 형편에든지 내가 자족하기를 배웠노니"},{"ref":"빌립보서 4:12","text":"내가 비천에 처할 줄도 알고 풍부에 처할 줄도 알아 모든 일에 배부르며 배고픔과 풍부와 궁핍에도 일체의 비결을 배웠노라"},{"ref":"디모데전서 6:6","text":"그러나 지족하는 마음이 있으면 경건이 큰 이익이 되느니라"},{"ref":"디모데전서 6:8","text":"우리가 먹을 것과 입을 것이 있은즉 족한 줄로 알 것이니라"},{"ref":"히브리서 13:5","text":"돈을 사랑치 말고 있는 바를 족한 줄로 알라 그가 친히 말씀하시기를 내가 과연 너희를 버리지 아니하고 과연 너희를 떠나지 아니하리라 하셨느니라"},{"ref":"히브리서 13:15","text":"이러므로 우리가 예수로 말미암아 항상 찬미의 제사를 하나님께 드리자 이는 그 이름을 증거하는 입술의 열매니라"},{"ref":"신명기 8:10","text":"네가 먹어서 배불리고 네 하나님 여호와께서 옥토로 네게 주셨음을 인하여 그를 찬송하리라"},{"ref":"시편 136:26","text":"하늘의 하나님께 감사하라 그 인자하심이 영원함이로다"},{"ref":"에베소서 5:20","text":"범사에 우리 주 예수 그리스도의 이름으로 항상 아버지 하나님께 감사하며"},{"ref":"시편 28:6","text":"여호와를 찬송함이여 내 간구하는 소리를 들으심이로다"},{"ref":"시편 31:21","text":"여호와를 찬송할지어다 견고한 성에서 그 기이한 인자를 내게 보이셨음이로다"},{"ref":"시편 118:28","text":"주는 나의 하나님이시라 내가 주께 감사하리이다 주는 나의 하나님이시라 내가 주를 높이리이다"},{"ref":"이사야 9:6","text":"이는 한 아기가 우리에게 났고 한 아들을 우리에게 주신바 되었는데 그 어깨에는 정사를 메었고 그 이름은 기묘자라, 모사라, 전능하신 하나님이라, 영존하시는 아버지라, 평강의 왕이라 할것임이라"},{"ref":"이사야 7:14","text":"그러므로 주께서 친히 징조로 너희에게 주실 것이라 보라 처녀가 잉태하여 아들을 낳을 것이요 그 이름을 임마누엘이라 하리라"},{"ref":"이사야 11:1","text":"이새의 줄기에서 한 싹이 나며 그 뿌리에서 한 가지가 나서 결실할 것이요"},{"ref":"이사야 11:2","text":"여호와의 신 곧 지혜와 총명의 신이요 모략과 재능의 신이요 지식과 여호와를 경외하는 신이 그 위에 강림하시리니"},{"ref":"이사야 40:3","text":"외치는 자의 소리여 가로되 너희는 광야에서 여호와의 길을 예비하라 사막에서 우리 하나님의 대로를 평탄케 하라"},{"ref":"이사야 60:1","text":"일어나라 빛을 발하라 이는 네 빛이 이르렀고 여호와의 영광이 네 위에 임하였음이니라"},{"ref":"이사야 61:1","text":"주 여호와의 신이 내게 임하셨으니 이는 여호와께서 내게 기름을 부으사 가난한 자에게 아름다운 소식을 전하게 하려 하심이라 나를 보내사 마음이 상한 자를 고치며 포로된 자에게 자유를, 갇힌 자에게 놓임을 전파하며"},{"ref":"미가 5:2","text":"베들레헴 에브라다야 너는 유다 족속 중에 작을찌라도 이스라엘을 다스릴 자가 네게서 내게로 나올 것이라 그의 근본은 상고에, 태초에니라"},{"ref":"누가복음 1:37","text":"대저 하나님의 모든 말씀은 능치 못하심이 없느니라"},{"ref":"누가복음 1:46","text":"마리아가 가로되 내 영혼이 주를 찬양하며"},{"ref":"누가복음 2:10","text":"천사가 이르되 무서워 말라 보라 내가 온 백성에게 미칠 큰 기쁨의 좋은 소식을 너희에게 전하노라"},{"ref":"누가복음 2:11","text":"오늘날 다윗의 동네에 너희를 위하여 구주가 나셨으니 곧 그리스도 주시니라"},{"ref":"누가복음 2:12","text":"너희가 가서 강보에 싸여 구유에 누인 아기를 보리니 이것이 너희에게 표적이니라 하더니"},{"ref":"누가복음 2:14","text":"지극히 높은 곳에서는 하나님께 영광이요 땅에서는 기뻐하심을 입은 사람들 중에 평화로다 하니라"},{"ref":"누가복음 2:19","text":"마리아는 이 모든 말을 마음에 지키어 생각하니라"},{"ref":"마태복음 1:21","text":"아들을 낳으리니 이름을 예수라 하라 이는 그가 자기 백성을 저희 죄에서 구원할 자이심이라 하니라"},{"ref":"마태복음 1:23","text":"보라 처녀가 잉태하여 아들을 낳을 것이요 그 이름은 임마누엘이라 하리라 하셨으니 이를 번역한즉 하나님이 우리와 함께 계시다 함이라"},{"ref":"요한복음 1:1","text":"태초에 말씀이 계시니라 이 말씀이 하나님과 함께 계셨으니 이 말씀은 곧 하나님이시니라"},{"ref":"요한복음 1:5","text":"빛이 어두움에 비취되 어두움이 깨닫지 못하더라"},{"ref":"요한복음 1:9","text":"참빛 곧 세상에 와서 각 사람에게 비취는 빛이 있었나니"},{"ref":"요한복음 1:14","text":"말씀이 육신이 되어 우리 가운데 거하시매 우리가 그 영광을 보니 아버지의 독생자의 영광이요 은혜와 진리가 충만하더라"},{"ref":"요한복음 8:12","text":"예수께서 또 일러 가라사대 나는 세상의 빛이니 나를 따르는 자는 어두움에 다니지 아니하고 생명의 빛을 얻으리라"},{"ref":"요한복음 9:5","text":"내가 세상에 있는 동안에는 세상의 빛이로라"},{"ref":"요한복음 12:46","text":"나는 빛으로 세상에 왔나니 무릇 나를 믿는 자로 어두움에 거하지 않게 하려 함이로라"},{"ref":"마태복음 2:2","text":"유대인의 왕으로 나신 이가 어디 계시뇨 우리가 동방에서 그의 별을 보고 그에게 경배하러 왔노라 하니"},{"ref":"마태복음 2:10","text":"저희가 별을 보고 가장 크게 기뻐하고 기뻐하더라"},{"ref":"마태복음 2:11","text":"집에 들어가 아기와 그 모친 마리아의 함께 있는 것을 보고 엎드려 아기께 경배하고 보배합을 열어 황금과 유향과 몰약을 예물로 드리니라"},{"ref":"디도서 2:11","text":"모든 사람에게 구원을 주시는 하나님의 은혜가 나타나"},{"ref":"디도서 2:13","text":"복스러운 소망과 우리의 크신 하나님 구주 예수 그리스도의 영광이 나타나심을 기다리게 하셨으니"},{"ref":"히브리서 1:3","text":"이는 하나님의 영광의 광채시요 그 본체의 형상이시라 그의 능력의 말씀으로 만물을 붙드시며 죄를 정결케 하는 일을 하시고 높은 곳에 계신 위엄의 우편에 앉으셨느니라"},{"ref":"갈라디아서 4:4","text":"때가 차매 하나님이 그 아들을 보내사 여자에게서 나게 하시고 율법 아래 나게 하신 것은"}];
+
+  var LS = window.localStorage;
+  var K = {
+    entry: function(d){ return 'qt_entry_' + d; },
+    index: 'qt_prayer_index',
+    prayer: function(id){ return 'qt_prayer_' + id; }
+  };
+  var CATS = [
+    {id:'personal',  name:'개인'},
+    {id:'family',    name:'가정'},
+    {id:'church',    name:'교회·사역'},
+    {id:'intercess', name:'중보'}
+  ];
+  var DOW = ['일','월','화','수','목','금','토'];
+
+  function el(id){ return document.getElementById(id); }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function trim(s){ return (s === null || s === undefined) ? '' : String(s).trim(); }
+  function ymd(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseYmd(s){
+    var p = String(s).split('-');
+    return new Date(+p[0], (+p[1]) - 1, +p[2]);
+  }
+  function addDays(d, n){
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() + n);
+    return x;
+  }
+  function todayDate(){
+    var n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  function doy(d){
+    return Math.round((d - new Date(d.getFullYear(), 0, 1)) / 86400000) + 1;
+  }
+  function verseOf(d){
+    var i = Math.min(doy(d), 365) - 1;
+    if (i < 0) { i = 0; }
+    return VERSES[i] || VERSES[0];
+  }
+  function fmtLong(d){
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DOW[d.getDay()] + '요일';
+  }
+  function fmtDateShort(d){ return (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+  function fmtStamp(iso){
+    var d = iso ? new Date(iso) : new Date();
+    return pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function daysInMonth(d){
+    return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  }
+  function esc(s){
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function lsGet(k){
+    try { return LS.getItem(k); } catch (e) { return null; }
+  }
+  function lsSet(k, v){
+    try { LS.setItem(k, v); return true; } catch (e) { return false; }
+  }
+  function lsDel(k){
+    try { LS.removeItem(k); } catch (e) {}
+  }
+  function catName(id){
+    for (var i = 0; i < CATS.length; i++) { if (CATS[i].id === id) { return CATS[i].name; } }
+    return '개인';
+  }
+
+  /* ── toast ─────────────────────────────────────────────── */
+  var toastTimer = null;
+  function toast(msg){
+    var t = el('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+  }
+
+  /* ── 오늘의 말씀 / 날짜 이동 ───────────────────────────── */
+  var selDate = ymd(todayDate());
+
+  function renderDay(){
+    var d = parseYmd(selDate);
+    var v = verseOf(d);
+    el('dateLabel').textContent = fmtLong(d);
+    el('dayIndex').textContent = 'DAY ' + pad(Math.min(doy(d), 365)) + ' / 365';
+    el('dayProgress').textContent = d.getDate() + '/' + daysInMonth(d);
+    el('verseText').textContent = '“' + v.text + '”';
+    el('verseRef').textContent = v.ref;
+    el('noteDate').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DOW[d.getDay()] + '요일';
+    var isToday = selDate === ymd(todayDate());
+    el('nextDay').disabled = (selDate >= ymd(todayDate()));
+    el('todayBtn').style.visibility = isToday ? 'hidden' : 'visible';
+    loadDraft();
+    renderEntryBadge();
+    renderStreak();
+    renderWeek();
+  }
+
+  function setDate(dateStr){
+    if (pendingScheduled) { clearTimeout(saveTimer); saveNow(false); }
+    selDate = dateStr;
+    renderDay();
+  }
+
+  el('prevDay').addEventListener('click', function(){ setDate(ymd(addDays(parseYmd(selDate), -1))); });
+  el('nextDay').addEventListener('click', function(){
+    var next = ymd(addDays(parseYmd(selDate), 1));
+    if (next <= ymd(todayDate())) { setDate(next); }
+  });
+  el('todayBtn').addEventListener('click', function(){ setDate(ymd(todayDate())); });
+  el('dateLabel').addEventListener('click', function(){ setDate(ymd(todayDate())); });
+
+  /* ── 묵상 노트 ─────────────────────────────────────────── */
+  var draft = { verse:'', body:'', apply:'', thanks:['','',''] };
+  var saveTimer = null;
+  var pendingScheduled = false;
+  var dirty = false;
+
+  function loadEntry(dateStr){
+    var raw = lsGet(K.entry(dateStr));
+    if (!raw) { return null; }
+    try {
+      var o = JSON.parse(raw);
+      return (o && typeof o === 'object') ? o : null;
+    } catch (e) { return null; }
+  }
+  function entryHasContent(e){
+    if (!e) { return false; }
+    var th = Array.isArray(e.thanks) ? e.thanks : [];
+    return !!(trim(e.body) || trim(e.apply) || trim(e.verse) || th.some(function(t){ return trim(t); }));
+  }
+  function loadDraft(){
+    var e = loadEntry(selDate);
+    draft = {
+      verse: e ? (e.verse || '') : '',
+      body:  e ? (e.body  || '') : '',
+      apply: e ? (e.apply || '') : '',
+      thanks: (e && Array.isArray(e.thanks))
+        ? [e.thanks[0] || '', e.thanks[1] || '', e.thanks[2] || '']
+        : ['', '', '']
+    };
+    el('fVerse').value   = draft.verse;
+    el('fBody').value    = draft.body;
+    el('fApply').value   = draft.apply;
+    el('fThanks1').value = draft.thanks[0];
+    el('fThanks2').value = draft.thanks[1];
+    el('fThanks3').value = draft.thanks[2];
+    dirty = false;
+    setSaveState(entryHasContent(e) ? 'saved' : 'idle');
+  }
+
+  function setSaveState(state){
+    var s = el('saveState');
+    if (state === 'saved') {
+      var e = loadEntry(selDate);
+      s.textContent = '저장됨 · ' + (e && e.updated ? fmtStamp(e.updated) : '');
+      s.classList.add('on');
+    } else if (state === 'typing') {
+      s.textContent = '입력 중…';
+      s.classList.remove('on');
+    } else if (state === 'cleared') {
+      s.textContent = '입력하면 자동 저장됩니다';
+      s.classList.remove('on');
+    } else {
+      s.textContent = '입력하면 자동 저장됩니다';
+      s.classList.remove('on');
+    }
+  }
+
+  function saveNow(announce){
+    var v = verseOf(parseYmd(selDate));
+    var entry = {
+      date: selDate,
+      ref: v.ref,
+      text: v.text,
+      verse: trim(draft.verse),
+      body: trim(draft.body),
+      apply: trim(draft.apply),
+      thanks: draft.thanks.map(trim),
+      updated: new Date().toISOString()
+    };
+    if (entryHasContent(entry)) {
+      lsSet(K.entry(selDate), JSON.stringify(entry));
+      setSaveState('saved');
+    } else {
+      lsDel(K.entry(selDate));
+      setSaveState('cleared');
+    }
+    dirty = false;
+    pendingScheduled = false;
+    renderStreak();
+    renderWeek();
+    renderEntryBadge();
+    renderLog();
+    if (announce) { toast(entryHasContent(entry) ? '오늘의 묵상을 저장했습니다' : '빈 기록은 저장하지 않았습니다'); }
+  }
+
+  function scheduleSave(){
+    dirty = true;
+    pendingScheduled = true;
+    setSaveState('typing');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){ saveNow(false); }, 900);
+  }
+
+  function bindField(id, prop){
+    el(id).addEventListener('input', function(){
+      draft[prop] = el(id).value;
+      scheduleSave();
+    });
+  }
+  bindField('fVerse', 'verse');
+  bindField('fBody', 'body');
+  bindField('fApply', 'apply');
+
+  ['fThanks1','fThanks2','fThanks3'].forEach(function(id, i){
+    el(id).addEventListener('input', function(){
+      draft.thanks[i] = el(id).value;
+      scheduleSave();
+    });
+  });
+
+  ['fBody','fApply','fVerse'].forEach(function(id){
+    el(id).addEventListener('keydown', function(ev){
+      if ((ev.metaKey || ev.ctrlKey) && ev.key === 'Enter') {
+        ev.preventDefault();
+        clearTimeout(saveTimer);
+        saveNow(true);
+      }
+    });
+  });
+
+  el('saveBtn').addEventListener('click', function(){
+    clearTimeout(saveTimer);
+    saveNow(true);
+  });
+
+  el('fillVerse').addEventListener('click', function(){
+    var v = verseOf(parseYmd(selDate));
+    el('fVerse').value = v.text + ' (' + v.ref + ')';
+    draft.verse = el('fVerse').value;
+    scheduleSave();
+    toast('오늘의 말씀을 담았습니다');
+  });
+
+  el('verseCopy').addEventListener('click', function(){
+    var v = verseOf(parseYmd(selDate));
+    el('fVerse').value = v.text + ' (' + v.ref + ')';
+    draft.verse = el('fVerse').value;
+    scheduleSave();
+    setTab('note');
+    el('fBody').focus();
+    toast('말씀을 담았습니다');
+  });
+
+  /* ── 스트릭 ────────────────────────────────────────────── */
+  function hasEntry(d){
+    return entryHasContent(loadEntry(ymd(d)));
+  }
+  function computeStreak(){
+    var d = todayDate();
+    if (!hasEntry(d)) { d = addDays(d, -1); }
+    var n = 0;
+    while (hasEntry(d) && n < 3660) { n++; d = addDays(d, -1); }
+    return n;
+  }
+  function renderStreak(){
+    var n = computeStreak();
+    el('streakNum').textContent = n;
+    el('topStreak').innerHTML = '<span class="flame">✦</span><span>연속</span><b>' + n + '</b><span>일</span>';
+    var hint = el('streakHint');
+    if (n === 0) {
+      hint.textContent = '오늘의 말씀을 붙들고 첫 묵상을 남겨 보세요.';
+    } else if (hasEntry(todayDate())) {
+      hint.textContent = n === 1 ? '오늘 첫 묵상을 남겼어요. 내일도 이어가 보세요.'
+                                 : '오늘까지 ' + n + '일, 말씀 앞에 꾸준히 서고 있어요.';
+    } else {
+      hint.textContent = '어제까지 ' + n + '일이에요. 오늘 묵상으로 이어가 볼까요?';
+    }
+  }
+  function renderWeek(){
+    var box = el('weekDots');
+    var out = [];
+    var td = todayDate();
+    for (var i = 6; i >= 0; i--) {
+      var d = addDays(td, -i);
+      var on = hasEntry(d);
+      var cls = 'wd' + (on ? ' on' : '') + (i === 0 ? ' today' : '');
+      out.push('<div class="' + cls + '"><i>' + DOW[d.getDay()] + '</i><b></b></div>');
+    }
+    box.innerHTML = out.join('');
+  }
+  function renderEntryBadge(){
+    var e = loadEntry(selDate);
+    var b = el('entryBadge');
+    if (entryHasContent(e)) {
+      b.className = 'entry-badge';
+      b.innerHTML = '<span class="dot"></span>묵상 저장됨 · ' + fmtStamp(e.updated);
+    } else {
+      b.className = 'entry-badge empty';
+      b.innerHTML = '<span class="dot"></span>아직 묵상 전';
+    }
+  }
+
+  /* ── 탭 ────────────────────────────────────────────────── */
+  var activeTab = 'today';
+  var wideQuery = window.matchMedia('(min-width: 980px)');
+  function setTab(name){
+    if (pendingScheduled) { clearTimeout(saveTimer); saveNow(false); }
+    activeTab = name;
+    document.body.setAttribute('data-tab', name);
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === name;
+      tabs[i].classList.toggle('is-active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    if (name === 'log') { renderLog(); }
+    if (name === 'prayer') { renderPrayers(); }
+    if (name === 'note') { renderDay(); }
+    if (wideQuery.matches) {
+      var p = el('panel-' + name);
+      if (p) { window.scrollTo({ top: Math.max(0, p.offsetTop - 90), behavior: 'smooth' }); }
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+  var tabBtns = document.querySelectorAll('.tab');
+  for (var ti = 0; ti < tabBtns.length; ti++) {
+    tabBtns[ti].addEventListener('click', function(){
+      setTab(this.getAttribute('data-tab'));
+    });
+  }
+  el('goNote').addEventListener('click', function(){ setTab('note'); });
+  el('goPrayer').addEventListener('click', function(){ setTab('prayer'); });
+  el('toLog').addEventListener('click', function(){ setTab('log'); });
+
+  /* ── 기도제목 ──────────────────────────────────────────── */
+  var selectedCat = 'personal';
+  var prayerCat = 'all';
+  var prayerStatus = 'all';
+  var pendingDelete = null;
+
+  function loadIndex(){
+    var raw = lsGet(K.index);
+    var a = null;
+    try { a = JSON.parse(raw || '[]'); } catch (e) { a = []; }
+    if (!Array.isArray(a)) { a = []; }
+    return a.filter(function(x){ return typeof x === 'string'; });
+  }
+  function saveIndex(a){ lsSet(K.index, JSON.stringify(a)); }
+  function loadPrayer(id){
+    var raw = lsGet(K.prayer(id));
+    if (!raw) { return null; }
+    try {
+      var o = JSON.parse(raw);
+      return (o && typeof o === 'object') ? o : null;
+    } catch (e) { return null; }
+  }
+  function savePrayer(id, obj){ lsSet(K.prayer(id), JSON.stringify(obj)); }
+  function allPrayers(){
+    var out = [];
+    loadIndex().forEach(function(id){
+      var p = loadPrayer(id);
+      if (p) { p.id = id; out.push(p); }
+    });
+    return out;
+  }
+
+  function renderCatChips(){
+    el('catChips').innerHTML = CATS.map(function(c){
+      return '<button class="chip sage" type="button" data-cat="' + c.id + '" aria-pressed="' +
+        (c.id === selectedCat ? 'true' : 'false') + '">' + c.name + '</button>';
+    }).join('');
+    el('catFilter').innerHTML = '<button class="chip" type="button" data-fcat="all" aria-pressed="' +
+      (prayerCat === 'all' ? 'true' : 'false') + '">전체</button>' +
+      CATS.map(function(c){
+        return '<button class="chip" type="button" data-fcat="' + c.id + '" aria-pressed="' +
+          (prayerCat === c.id ? 'true' : 'false') + '">' + c.name + '</button>';
+      }).join('');
+  }
+
+  el('catChips').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-cat]');
+    if (!b) { return; }
+    selectedCat = b.getAttribute('data-cat');
+    var nodes = el('catChips').querySelectorAll('[data-cat]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute('aria-pressed', nodes[i] === b ? 'true' : 'false');
+    }
+  });
+
+  el('catFilter').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-fcat]');
+    if (!b) { return; }
+    prayerCat = b.getAttribute('data-fcat');
+    renderCatChips();
+    renderPrayers();
+  });
+
+  el('statusFilter').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-st]');
+    if (!b) { return; }
+    prayerStatus = b.getAttribute('data-st');
+    var nodes = el('statusFilter').querySelectorAll('[data-st]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute('aria-pressed', nodes[i] === b ? 'true' : 'false');
+    }
+    renderPrayers();
+  });
+
+  function addPrayer(){
+    var t = trim(el('prayerText').value);
+    if (!t) {
+      el('prayerErr').textContent = '기도제목을 먼저 적어 주세요';
+      el('prayerText').focus();
+      return;
+    }
+    el('prayerErr').textContent = '';
+    var id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    savePrayer(id, {
+      text: t,
+      cat: selectedCat,
+      status: 'active',
+      created: new Date().toISOString(),
+      answeredAt: null,
+      note: ''
+    });
+    var idx = loadIndex();
+    idx.unshift(id);
+    saveIndex(idx);
+    el('prayerText').value = '';
+    if (prayerStatus === 'answered') { prayerStatus = 'all'; syncStatusSeg(); }
+    renderPrayers();
+    toast('기도제목을 담았습니다');
+  }
+
+  el('prayerForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    addPrayer();
+  });
+
+  el('prayerText').addEventListener('keydown', function(ev){
+    if ((ev.metaKey || ev.ctrlKey) && ev.key === 'Enter') {
+      ev.preventDefault();
+      addPrayer();
+    }
+  });
+
+  function syncStatusSeg(){
+    var nodes = el('statusFilter').querySelectorAll('[data-st]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute('aria-pressed', nodes[i].getAttribute('data-st') === prayerStatus ? 'true' : 'false');
+    }
+  }
+
+  function togglePrayer(id){
+    var p = loadPrayer(id);
+    if (!p) { return; }
+    if (p.status === 'answered') {
+      p.status = 'active';
+      p.answeredAt = null;
+    } else {
+      p.status = 'answered';
+      p.answeredAt = new Date().toISOString();
+    }
+    savePrayer(id, p);
+    renderPrayers();
+    toast(p.status === 'answered' ? '응답을 기록했습니다. 감사합니다 🙏' : '다시 기도 중으로 옮겼습니다');
+  }
+
+  function deletePrayer(id){
+    lsDel(K.prayer(id));
+    var idx = loadIndex().filter(function(x){ return x !== id; });
+    saveIndex(idx);
+    pendingDelete = null;
+    renderPrayers();
+    toast('기도제목을 지웠습니다');
+  }
+
+  var noteTimers = {};
+  function prayerHTML(p){
+    var answered = p.status === 'answered';
+    var created = p.created ? parseYmd(p.created.slice(0, 10)) : null;
+    var when = created ? fmtDateShort(created) : '';
+    var html = '<li class="prayer' + (answered ? ' answered' : '') + '" data-id="' + esc(p.id) + '">';
+    html += '<div class="p-top"><span class="cat">' + esc(catName(p.cat)) + '</span><span class="spacer"></span><span>' + when + '</span></div>';
+    html += '<p class="p-text">' + esc(p.text) + '</p>';
+    html += '<div class="p-actions">';
+    html += '<button class="status' + (answered ? ' done' : '') + '" type="button" data-act="toggle">' +
+            (answered ? '응답됨 🙏' : '기도 중') + '</button>';
+    html += '<button class="p-del" type="button" data-act="ask-del">삭제</button>';
+    html += '</div>';
+    if (answered) {
+      html += '<div class="note-wrap"><label>응답 간증 메모</label>' +
+        '<textarea data-act="note" rows="2" placeholder="어떻게 응답하셨나요?">' + esc(p.note || '') + '</textarea></div>';
+    }
+    if (pendingDelete === p.id) {
+      html += '<div class="confirm"><span>이 기도제목을 지울까요? 되돌릴 수 없어요.</span>' +
+        '<button class="yes" type="button" data-act="del-yes">삭제</button>' +
+        '<button class="no" type="button" data-act="del-no">취소</button></div>';
+    }
+    html += '</li>';
+    return html;
+  }
+
+  function renderPrayers(){
+    var all = allPrayers();
+    var active = 0, answered = 0;
+    all.forEach(function(p){ if (p.status === 'answered') { answered++; } else { active++; } });
+    el('cntActive').textContent = active;
+    el('cntAnswered').textContent = answered;
+
+    var shown = all.filter(function(p){
+      if (prayerCat !== 'all' && p.cat !== prayerCat) { return false; }
+      if (prayerStatus === 'active' && p.status === 'answered') { return false; }
+      if (prayerStatus === 'answered' && p.status !== 'answered') { return false; }
+      return true;
+    });
+
+    var list = el('prayerList');
+    if (!shown.length) {
+      list.innerHTML = '<li class="empty"><span class="sym">✝</span><p>' +
+        (all.length ? '조건에 맞는 기도제목이 없습니다.' : '아직 담은 기도제목이 없습니다.<br>오늘 마음에 있는 기도를 적어 보세요.') +
+        '</p></li>';
+      return;
+    }
+    list.innerHTML = shown.map(prayerHTML).join('');
+  }
+
+  el('prayerList').addEventListener('click', function(ev){
+    var btn = ev.target.closest('[data-act]');
+    if (!btn) { return; }
+    var li = btn.closest('.prayer');
+    if (!li) { return; }
+    var id = li.getAttribute('data-id');
+    var act = btn.getAttribute('data-act');
+    if (act === 'toggle') { togglePrayer(id); }
+    else if (act === 'ask-del') { pendingDelete = id; renderPrayers(); }
+    else if (act === 'del-no') { pendingDelete = null; renderPrayers(); }
+    else if (act === 'del-yes') { deletePrayer(id); }
+  });
+
+  el('prayerList').addEventListener('input', function(ev){
+    var ta = ev.target;
+    if (!ta || ta.getAttribute('data-act') !== 'note') { return; }
+    var li = ta.closest('.prayer');
+    if (!li) { return; }
+    var id = li.getAttribute('data-id');
+    clearTimeout(noteTimers[id]);
+    noteTimers[id] = setTimeout(function(){
+      var p = loadPrayer(id);
+      if (!p) { return; }
+      p.note = ta.value;
+      savePrayer(id, p);
+    }, 700);
+  });
+
+  /* ── 지난 기록 ─────────────────────────────────────────── */
+  function entryDates(){
+    var out = [];
+    try {
+      for (var i = 0; i < LS.length; i++) {
+        var k = LS.key(i);
+        if (k && k.indexOf('qt_entry_') === 0) {
+          var d = k.slice(9);
+          if (/^\d{4}-\d{2}-\d{2}$/.test(d)) { out.push(d); }
+        }
+      }
+    } catch (e) {}
+    return out.sort().reverse();
+  }
+
+  function renderMonthOptions(dates){
+    var sel = el('monthFilter');
+    var cur = sel.value || 'all';
+    var months = [];
+    dates.forEach(function(d){
+      var m = d.slice(0, 7);
+      if (months.indexOf(m) < 0) { months.push(m); }
+    });
+    var opts = '<option value="all">전체 기간</option>' + months.map(function(m){
+      var p = m.split('-');
+      return '<option value="' + m + '">' + p[0] + '년 ' + (+p[1]) + '월</option>';
+    }).join('');
+    if (opts !== sel.innerHTML) { sel.innerHTML = opts; }
+    var keep = (cur === 'all' || months.indexOf(cur) >= 0) ? cur : 'all';
+    sel.value = keep;
+  }
+
+  function renderLog(){
+    var dates = entryDates();
+    renderMonthOptions(dates);
+    var mf = el('monthFilter').value || 'all';
+    var q = trim(el('logSearch').value).toLowerCase();
+
+    var items = [];
+    dates.forEach(function(ds){
+      if (mf !== 'all' && ds.slice(0, 7) !== mf) { return; }
+      var e = loadEntry(ds);
+      if (!entryHasContent(e)) { return; }
+      if (q) {
+        var hay = [e.body, e.apply, e.verse, e.ref, e.text, (e.thanks || []).join(' ')].join(' ').toLowerCase();
+        if (hay.indexOf(q) < 0) { return; }
+      }
+      items.push(e);
+    });
+
+    var pr = allPrayers();
+    var ans = pr.filter(function(p){ return p.status === 'answered'; }).length;
+    el('logCount').textContent = '묵상 ' + dates.length + '일 · 기도 ' + pr.length + '개';
+    el('logSummary').textContent = items.length + '개의 기록';
+    el('monthFilter').setAttribute('aria-label', '월 선택');
+
+    var list = el('logList');
+    if (!items.length) {
+      list.innerHTML = '<li class="empty"><span class="sym">✝</span><p>' +
+        (dates.length ? '조건에 맞는 기록이 없습니다.' : '아직 남긴 묵상이 없습니다.<br>오늘의 말씀으로 첫 기록을 시작해 보세요.') +
+        '</p></li>';
+      return;
+    }
+    list.innerHTML = items.map(function(e){
+      var d = parseYmd(e.date);
+      var snippet = trim(e.body) || trim(e.apply) || trim(e.verse) || e.text || '';
+      var thanksN = (e.thanks || []).filter(function(t){ return trim(t); }).length;
+      var tags = ['DAY ' + pad(Math.min(doy(d), 365))];
+      if (thanksN) { tags.push('감사 ' + thanksN); }
+      return '<li class="logitem" data-date="' + esc(e.date) + '" role="button" tabindex="0">' +
+        '<div class="log-date"><b>' + d.getDate() + '</b><span>' + (d.getMonth() + 1) + '월 · ' + DOW[d.getDay()] + '</span></div>' +
+        '<div class="log-body"><div class="log-ref">' + esc(e.ref || '') + '</div>' +
+        '<p>' + esc(snippet) + '</p>' +
+        '<div class="log-tags">' + tags.map(function(t){ return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' +
+        '</div></li>';
+    }).join('');
+  }
+
+  el('monthFilter').addEventListener('change', renderLog);
+  el('logSearch').addEventListener('input', renderLog);
+
+  function openLogItem(dateStr){
+    selDate = dateStr;
+    renderDay();
+    setTab('note');
+  }
+  el('logList').addEventListener('click', function(ev){
+    var li = ev.target.closest('.logitem');
+    if (li) { openLogItem(li.getAttribute('data-date')); }
+  });
+  el('logList').addEventListener('keydown', function(ev){
+    if (ev.key !== 'Enter' && ev.key !== ' ') { return; }
+    var li = ev.target.closest('.logitem');
+    if (li) { ev.preventDefault(); openLogItem(li.getAttribute('data-date')); }
+  });
+
+  /* ── 백업 ──────────────────────────────────────────────── */
+  function stampForName(){
+    var d = new Date();
+    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '_' + pad(d.getHours()) + pad(d.getMinutes());
+  }
+
+  function buildEntries(){
+    var out = [];
+    entryDates().forEach(function(ds){
+      var e = loadEntry(ds);
+      if (entryHasContent(e)) { out.push(e); }
+    });
+    return out; /* newest first */
+  }
+
+  function backupText(){
+    var entries = buildEntries();
+    var prayers = allPrayers();
+    var active = prayers.filter(function(p){ return p.status !== 'answered'; }).length;
+    var answered = prayers.length - active;
+    var L = [];
+    var line = '────────────────────────────';
+    L.push('✝  QT · 기도노트 백업');
+    L.push('페이퍼모먼트 · Paper Moment');
+    L.push('내보낸 날짜: ' + fmtLong(todayDate()) + ' ' + fmtStamp());
+    L.push('');
+    L.push(line);
+    L.push('QT 묵상 기록 · ' + entries.length + '일');
+    L.push(line);
+    if (!entries.length) {
+      L.push('아직 저장된 묵상이 없습니다.');
+    } else {
+      entries.slice().reverse().forEach(function(e){
+        var d = parseYmd(e.date);
+        L.push('');
+        L.push('[' + fmtLong(d) + ']  DAY ' + pad(Math.min(doy(d), 365)));
+        if (e.ref) { L.push('본문 · ' + e.ref); }
+        if (e.verse) { L.push('본문 구절 · ' + e.verse); }
+        if (trim(e.body)) { L.push('오늘 내게 주신 말씀 · ' + e.body); }
+        if (trim(e.apply)) { L.push('삶의 적용 · 결단 · ' + e.apply); }
+        var th = (e.thanks || []).filter(function(t){ return trim(t); });
+        if (th.length) {
+          L.push('감사 ·');
+          th.forEach(function(t, i){ L.push('  ' + (i + 1) + ') ' + t); });
+        }
+      });
+    }
+    L.push('');
+    L.push(line);
+    L.push('기도제목 · ' + prayers.length + '개 (기도 중 ' + active + ' · 응답 ' + answered + ')');
+    L.push(line);
+    if (!prayers.length) {
+      L.push('아직 담은 기도제목이 없습니다.');
+    } else {
+      prayers.forEach(function(p){
+        var created = p.created ? fmtDateShort(parseYmd(p.created.slice(0, 10))) : '';
+        L.push('');
+        L.push('[' + (p.status === 'answered' ? '응답됨' : '기도 중') + '] ' + catName(p.cat) + ' · ' + created + '부터');
+        L.push('  ' + p.text);
+        if (p.status === 'answered' && p.answeredAt) {
+          L.push('  응답 · ' + fmtDateShort(parseYmd(p.answeredAt.slice(0, 10))));
+        }
+        if (trim(p.note)) { L.push('  간증 · ' + p.note); }
+      });
+    }
+    L.push('');
+    L.push(line);
+    L.push('개역한글(1961) 성경 본문 수록 · Paper Moment');
+    return L.join('\n');
+  }
+
+  function backupJSON(){
+    var entries = {};
+    buildEntries().forEach(function(e){ entries[e.date] = e; });
+    return JSON.stringify({
+      app: 'papermoment-qt',
+      version: 1,
+      title: 'QT · 기도노트',
+      exportedAt: new Date().toISOString(),
+      entries: entries,
+      prayers: allPrayers()
+    }, null, 2);
+  }
+
+  function download(filename, text, mime){
+    var blob = new Blob(['\ufeff' + text], { type: mime + ';charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1500);
+  }
+
+  el('exportTxt').addEventListener('click', function(){
+    download('QT기도노트_백업_' + stampForName() + '.txt', backupText(), 'text/plain');
+    toast('TXT 백업 파일을 저장했습니다');
+  });
+  el('exportJson').addEventListener('click', function(){
+    download('QT기도노트_백업_' + stampForName() + '.json', backupJSON(), 'application/json');
+    toast('JSON 백업 파일을 저장했습니다');
+  });
+
+  /* ── 시작 ──────────────────────────────────────────────── */
+  renderCatChips();
+  renderDay();
+  renderPrayers();
+  renderLog();
+
+  /* 다른 탭에 다녀와도 날짜 기준이 흐트러지지 않도록 */
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && activeTab === 'today') { renderStreak(); renderWeek(); }
+  });
+})();
+</script>
+</body>
+</html>
