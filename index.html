@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>페이퍼모먼트 맞춤 플래너 2027 · 무료 체험판</title>
+<meta name="description" content="2027년 맞춤 플래너를 내 손에 맞게. 구성·레이아웃·색을 고르고 2개월 체험판 PDF를 무료로 받아 보세요. 12개월 풀버전은 주문 제작.">
+<meta name="theme-color" content="#F4F1EA">
+<meta property="og:title" content="페이퍼모먼트 맞춤 플래너 2027">
+<meta property="og:description" content="내 손에 맞춘 2027년의 하루. 옵션을 고르고 2개월 체험판을 PDF로 받아 보세요.">
+<meta property="og:type" content="website">
+<link rel="preload" href="assets/fonts/nanum-myeongjo-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/nanum-gothic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="페이퍼모먼트 홈">
+      <span class="brand-mark">PAPER MOMENT</span>
+      <span class="brand-sub">Custom Planner 2027</span>
+    </a>
+    <nav class="head-nav" aria-label="주요 메뉴">
+      <a href="#studio">옵션 고르기</a>
+      <a href="#included">구성</a>
+      <a href="#order">주문 안내</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="head-cta" href="#studio">체험판 만들기</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ───────────────────────────── hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">2027 CUSTOM PLANNER <span class="dot"></span> 12개월 주문 제작</p>
+        <h1>매일 쓰는 플래너,<br><em>내 방식대로.</em></h1>
+        <p class="lede">구성과 레이아웃, 배경과 포인트 컬러를 고르면 표지부터 위클리까지 바로 미리 보여 드려요. 마음에 들면 2027년 1–2월 체험판을 PDF로 받아 보세요.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#studio">옵션 고르고 체험하기</a>
+          <a class="btn btn-ghost" href="#included">구성 살펴보기</a>
+        </div>
+        <ul class="hero-meta">
+          <li>A4 가로 · 아이패드·갤럭시탭 필기 앱 호환</li>
+          <li>한글 폰트 내장, 깨짐 없는 PDF</li>
+          <li>무료 체험판 2개월 (2027년 1–2월)</li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="paper-stack">
+          <canvas id="hero-back" class="paper back"></canvas>
+          <canvas id="hero-front" class="paper front"></canvas>
+          <span class="stack-shadow"></span>
+        </div>
+        <p class="hero-caption">실물 A4 가로 · 842 × 595 pt</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── studio -->
+  <section class="studio" id="studio">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">MAKE IT YOURS</p>
+        <h2>나만의 플래너 만들기</h2>
+        <p class="section-lede">옵션을 고르면 미리보기와 주문 코드가 바로 바뀝니다. 아래에서 고른 그대로 12개월 풀버전을 제작해 드려요.</p>
+      </div>
+
+      <div class="studio-grid">
+
+        <!-- config column -->
+        <form class="config" id="config" autocomplete="off">
+
+          <fieldset class="opt-group">
+            <legend><span class="num">01</span> 구성</legend>
+            <div class="choice-grid edition-grid">
+              <label class="choice edition">
+                <input type="radio" name="edition" value="daily" checked>
+                <span class="choice-body">
+                  <span class="choice-title">일상 플래너</span>
+                  <span class="choice-desc">연간 · 먼슬리 · 위클리<br>습관 트래커 · 가계부</span>
+                </span>
+              </label>
+              <label class="choice edition">
+                <input type="radio" name="edition" value="faith">
+                <span class="choice-body">
+                  <span class="choice-title">신앙 플래너</span>
+                  <span class="choice-desc">연간 · 먼슬리 · 위클리<br>통독 체크 · 묵상 · 기도</span>
+                </span>
+              </label>
+              <label class="choice edition">
+                <input type="radio" name="edition" value="faithbible">
+                <span class="choice-body">
+                  <span class="choice-title">신앙 플래너 <span class="plus">+</span> 성경</span>
+                  <span class="choice-desc">신앙 구성 전체<br>개역한글 본문 (66권 선택)</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="opt-group">
+            <legend><span class="num">02</span> 레이아웃</legend>
+
+            <div class="field">
+              <div class="field-label">월간 시작 요일</div>
+              <div class="segmented" role="radiogroup" aria-label="월간 시작 요일">
+                <label><input type="radio" name="monthStart" value="sun" checked><span>일요일 시작</span></label>
+                <label><input type="radio" name="monthStart" value="mon"><span>월요일 시작</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">주간 시작 요일</div>
+              <div class="segmented" role="radiogroup" aria-label="주간 시작 요일">
+                <label><input type="radio" name="weekStart" value="sun" checked><span>일요일 시작</span></label>
+                <label><input type="radio" name="weekStart" value="mon"><span>월요일 시작</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">주간 양식</div>
+              <div class="choice-grid format-grid">
+                <label class="choice format">
+                  <input type="radio" name="weekly" value="time" checked>
+                  <span class="choice-body">
+                    <span class="format-icon" data-icon="time"></span>
+                    <span class="choice-title">세로 타임라인</span>
+                    <span class="choice-desc">시간별 하루</span>
+                  </span>
+                </label>
+                <label class="choice format">
+                  <input type="radio" name="weekly" value="grid">
+                  <span class="choice-body">
+                    <span class="format-icon" data-icon="grid"></span>
+                    <span class="choice-title">가로 모눈</span>
+                    <span class="choice-desc">줄눈에 자유롭게</span>
+                  </span>
+                </label>
+                <label class="choice format">
+                  <input type="radio" name="weekly" value="2x4">
+                  <span class="choice-body">
+                    <span class="format-icon" data-icon="2x4"></span>
+                    <span class="choice-title">2×4형</span>
+                    <span class="choice-desc">칸마다 하루씩</span>
+                  </span>
+                </label>
+                <label class="choice format">
+                  <input type="radio" name="weekly" value="free">
+                  <span class="choice-body">
+                    <span class="format-icon" data-icon="free"></span>
+                    <span class="choice-title">자유형</span>
+                    <span class="choice-desc">도트 위에 마음대로</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">사용 손 · 인덱스 위치</div>
+              <div class="segmented" role="radiogroup" aria-label="사용 손과 인덱스 위치">
+                <label><input type="radio" name="hand" value="right" checked><span>오른손 · 오른쪽 탭</span></label>
+                <label><input type="radio" name="hand" value="left"><span>왼손 · 왼쪽 탭</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="opt-group">
+            <legend><span class="num">03</span> 꾸미기</legend>
+
+            <div class="field">
+              <div class="field-label">배경색</div>
+              <div class="swatch-row" role="radiogroup" aria-label="배경색">
+                <label class="swatch">
+                  <input type="radio" name="paper" value="white" checked>
+                  <span class="swatch-chip" style="background:#FCFCFA"></span>
+                  <span class="swatch-name">화이트</span>
+                </label>
+                <label class="swatch">
+                  <input type="radio" name="paper" value="ivory">
+                  <span class="swatch-chip" style="background:#FBF6EC"></span>
+                  <span class="swatch-name">웜아이보리</span>
+                </label>
+                <label class="swatch">
+                  <input type="radio" name="paper" value="sage">
+                  <span class="swatch-chip" style="background:#EDF0EA"></span>
+                  <span class="swatch-name">세이지그레이</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">포인트 컬러</div>
+              <div class="swatch-row" role="radiogroup" aria-label="포인트 컬러">
+                <label class="swatch">
+                  <input type="radio" name="accent" value="charcoal" checked>
+                  <span class="swatch-chip" style="background:#2E332F"></span>
+                  <span class="swatch-name">차콜</span>
+                </label>
+                <label class="swatch">
+                  <input type="radio" name="accent" value="sage">
+                  <span class="swatch-chip" style="background:#4F6D5D"></span>
+                  <span class="swatch-name">세이지</span>
+                </label>
+                <label class="swatch">
+                  <input type="radio" name="accent" value="rose">
+                  <span class="swatch-chip" style="background:#B07A70"></span>
+                  <span class="swatch-name">로즈</span>
+                </label>
+                <label class="swatch">
+                  <input type="radio" name="accent" value="navy">
+                  <span class="swatch-chip" style="background:#2B3A4D"></span>
+                  <span class="swatch-name">네이비</span>
+                </label>
+                <label class="swatch">
+                  <input type="radio" name="accent" value="lavender">
+                  <span class="swatch-chip" style="background:#81779E"></span>
+                  <span class="swatch-name">라벤더</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="coverTitle">표지 커스텀 문구 <span class="hint" id="title-count">0 / 20</span></label>
+              <input class="text-input" id="coverTitle" name="coverTitle" type="text" maxlength="20" placeholder="예: 나예의 2027" inputmode="text">
+              <p class="field-note">표지 가운데에 들어갑니다. 비워 두면 기본 표지로 제작됩니다.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="opt-group bible-group" id="bible-panel" hidden>
+            <legend><span class="num">04</span> 성경 권 선택 <span class="bible-count" id="bible-count">66권 중 66권</span></legend>
+            <p class="field-note top-note">개역한글(1961) 본문이 풀버전에 함께 들어갑니다. 통독하고 싶은 권만 골라 주세요.</p>
+            <div class="bible-tools">
+              <button type="button" class="mini-btn" data-bible-set="all">전체 선택</button>
+              <button type="button" class="mini-btn" data-bible-set="ot">구약만</button>
+              <button type="button" class="mini-btn" data-bible-set="nt">신약만</button>
+              <button type="button" class="mini-btn" data-bible-set="none">선택 해제</button>
+            </div>
+            <div class="bible-list" id="bible-list">
+              <div class="bible-testament">
+                <div class="testament-head">구약 <span>39권</span></div>
+                <div class="bible-chips" data-testament="ot"></div>
+              </div>
+              <div class="bible-testament">
+                <div class="testament-head">신약 <span>27권</span></div>
+                <div class="bible-chips" data-testament="nt"></div>
+              </div>
+            </div>
+          </fieldset>
+
+        </form>
+
+        <!-- preview column -->
+        <aside class="preview-panel" aria-label="실시간 미리보기">
+          <div class="preview-head">
+            <div class="preview-tabs" role="tablist" aria-label="미리보기 종류">
+              <button class="tab is-active" role="tab" data-tab="cover" aria-selected="true">표지</button>
+              <button class="tab" role="tab" data-tab="year" aria-selected="false">연간</button>
+              <button class="tab" role="tab" data-tab="month" aria-selected="false">먼슬리</button>
+              <button class="tab" role="tab" data-tab="week" aria-selected="false">위클리</button>
+              <button class="tab" role="tab" data-tab="extra" aria-selected="false" id="tab-extra">습관·가계부</button>
+            </div>
+            <span class="preview-live"><i></i>실시간</span>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="preview-canvas" width="1684" height="1190" aria-label="플래너 미리보기"></canvas>
+          </div>
+          <p class="preview-caption" id="preview-caption"><b>표지</b> · 실물 A4 가로 · 화면의 색은 실제 인쇄와 조금 다를 수 있어요.</p>
+
+          <button class="btn btn-primary btn-download" id="download-pdf" type="button">
+            <span class="dl-label">무료 체험판 PDF 받기</span>
+            <span class="dl-sub">2027년 1–2월 · 약 20쪽</span>
+          </button>
+          <p class="download-status" id="download-status" role="status" aria-live="polite"></p>
+
+          <div class="code-box">
+            <div class="code-top">
+              <span class="code-label">주문 코드</span>
+              <button class="copy-btn" id="copy-code" type="button">복사</button>
+            </div>
+            <code id="order-code">PM27-DAILY-MSUN-WSUN-TIME-R-WHITE-CHARCOAL</code>
+            <p class="code-note">이 코드가 주문 옵션 전체를 담고 있어요. 풀버전 주문 때 배송메모에 붙여넣어 주세요.</p>
+          </div>
+
+          <a class="btn btn-store" id="store-link" href="https://smartstore.naver.com/papermoment/products/13919214399" target="_blank" rel="noopener">
+            스마트스토어에서 12개월 풀버전 주문하기
+            <span class="arrow">↗</span>
+          </a>
+          <p class="store-note">결제 시 <b>배송메모</b>에 위 주문 코드를 붙여넣어 주세요.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── included -->
+  <section class="included" id="included">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">WHAT'S INSIDE</p>
+        <h2>구성별로 담기는 것</h2>
+        <p class="section-lede">모든 구성은 2027년 1월부터 12월까지, A4 가로 한 권으로 제작됩니다.</p>
+      </div>
+
+      <div class="included-grid">
+        <article class="inc-card" data-edition="daily">
+          <p class="inc-kicker">DAILY</p>
+          <h3>일상 플래너</h3>
+          <ul>
+            <li><b>연간</b> 2027 한눈에 보기</li>
+            <li><b>먼슬리</b> 12개월 달력 + 이달의 목표</li>
+            <li><b>위클리</b> 53주 · 선택한 양식</li>
+            <li><b>습관 트래커</b> 월별 12가지 습관</li>
+            <li><b>가계부</b> 수입·지출·카테고리</li>
+          </ul>
+        </article>
+        <article class="inc-card" data-edition="faith">
+          <p class="inc-kicker">FAITH</p>
+          <h3>신앙 플래너</h3>
+          <ul>
+            <li><b>연간 · 먼슬리 · 위클리</b></li>
+            <li><b>통독 체크</b> 66권 전체</li>
+            <li><b>묵상</b> 말씀과 적용 기록</li>
+            <li><b>기도</b> 기도 제목과 응답</li>
+            <li>주간 리뷰에 감사·기도 칸</li>
+          </ul>
+        </article>
+        <article class="inc-card" data-edition="faithbible">
+          <p class="inc-kicker">FAITH + BIBLE</p>
+          <h3>신앙 플래너 <span class="plus">+</span> 성경</h3>
+          <ul>
+            <li>신앙 플래너 구성 전체</li>
+            <li><b>성경 본문</b> 개역한글 66권 중 선택</li>
+            <li>본문 옆 필기 여백</li>
+            <li><b>읽기 계획</b> 1–12월 분배</li>
+            <li>권별·장별 하이퍼링크</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="note-strip">
+        <div>
+          <strong>체험판은 2027년 1–2월</strong>
+          <p>표지·연간·먼슬리·위클리와 구성별 부가 페이지를 그대로 담아, 2개월치로 먼저 써 보실 수 있어요. 체험판 페이지에는 ‘체험판’ 표시가 들어갑니다.</p>
+        </div>
+        <div>
+          <strong>풀버전은 12개월</strong>
+          <p>주문 코드 그대로 표지부터 12월까지 제작하고, 성경을 고르셨다면 선택한 권의 본문과 하이퍼링크를 함께 넣어 드립니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── order -->
+  <section class="order" id="order">
+    <div class="wrap order-grid">
+      <div class="order-copy">
+        <p class="eyebrow">HOW TO ORDER</p>
+        <h2>주문은 세 단계면 끝나요</h2>
+        <ol class="steps">
+          <li><span class="step-no">1</span><div><b>옵션을 고르고</b><p>위에서 구성·레이아웃·색을 정하면 주문 코드가 자동으로 만들어집니다.</p></div></li>
+          <li><span class="step-no">2</span><div><b>주문 코드를 복사하고</b><p>미리보기 아래 <em>주문 코드 복사</em> 버튼을 눌러 주세요.</p></div></li>
+          <li><span class="step-no">3</span><div><b>스마트스토어에서 주문</b><p>배송메모에 코드를 붙여넣으면, 확인 후 12개월 풀버전을 제작해 발송해 드립니다.</p></div></li>
+        </ol>
+        <a class="btn btn-primary" href="https://smartstore.naver.com/papermoment/products/13919214399" target="_blank" rel="noopener">스마트스토어 열기 <span class="arrow">↗</span></a>
+      </div>
+
+      <div class="order-side">
+        <div class="mini-card">
+          <h3>이미 주문 코드가 있나요?</h3>
+          <p>코드를 붙여넣으면 그 옵션 그대로 화면을 다시 열어 드려요.</p>
+          <div class="restore-row">
+            <input class="text-input" id="restore-input" type="text" placeholder="PM27-DAILY-MSUN-…" aria-label="주문 코드 입력">
+            <button class="mini-btn solid" id="restore-btn" type="button">불러오기</button>
+          </div>
+          <p class="restore-msg" id="restore-msg" role="status"></p>
+        </div>
+        <div class="mini-card tinted">
+          <h3>이런 분께 맞아요</h3>
+          <ul class="ticks">
+            <li>손으로 쓰는 다이어리를 오래 쓰고 싶은 분</li>
+            <li>아이패드·갤럭시탭 필기 앱을 쓰는 분</li>
+            <li>매일의 기록과 말씀을 한 권에 두고 싶은 분</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── faq -->
+  <section class="faq" id="faq">
+    <div class="wrap faq-grid">
+      <div class="section-head left">
+        <p class="eyebrow">FAQ</p>
+        <h2>자주 묻는 질문</h2>
+        <p class="section-lede">더 궁금한 점은 스마트스토어 상품 문의로 남겨 주세요.</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>굿노트·노타빌리티에서 쓸 수 있나요?</summary>
+          <p>네. A4 가로형 PDF로, 아이패드·갤럭시탭 필기 앱에서 불러와 필기할 수 있습니다. 풀버전에는 월·주·색인 페이지로 이동하는 하이퍼링크가 들어갑니다.</p>
+        </details>
+        <details>
+          <summary>체험판과 풀버전은 무엇이 다른가요?</summary>
+          <p>체험판은 2027년 1–2월 두 달치이고, 페이지 하단에 ‘체험판’ 표시가 들어갑니다. 풀버전은 같은 옵션으로 1월부터 12월까지 12개월 전체를 제작합니다.</p>
+        </details>
+        <details>
+          <summary>성경 본문은 어떤 판본인가요?</summary>
+          <p>개역한글(1961) 본문입니다. 저작권이 만료되어 자유롭게 배포할 수 있는 판본이며, 선택한 권의 장별 본문과 필기 여백을 함께 넣어 드립니다.</p>
+        </details>
+        <details>
+          <summary>주문 코드를 잃어버렸어요.</summary>
+          <p>주문 안내의 ‘이미 주문 코드가 있나요?’에 코드를 붙여넣으면 옵션을 그대로 불러옵니다. 코드는 배송메모에 남아 있으니 주문 내역에서도 확인할 수 있어요.</p>
+        </details>
+        <details>
+          <summary>인쇄해서 써도 되나요?</summary>
+          <p>됩니다. 태블릿 필기를 염두에 두고 만들었지만, A4 가로로 인쇄해 종이 플래너로 써도 좋습니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand">
+        <span class="brand-mark">PAPER MOMENT</span>
+        <p>매일의 기록을 조용히 곁에 두는 디지털 문방구.</p>
+      </div>
+      <nav class="foot-links" aria-label="판매 채널">
+        <a href="https://smartstore.naver.com/papermoment" target="_blank" rel="noopener">스마트스토어</a>
+        <a href="https://www.postype.com/@papermoment" target="_blank" rel="noopener">포스타입</a>
+        <a href="https://blog.naver.com/ntz5aa" target="_blank" rel="noopener">블로그</a>
+      </nav>
+      <p class="copyright">© 2027 Paper Moment. 맞춤 제작 플래너.</p>
+    </div>
+  </footer>
+
+</main>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="config.js"></script>
+<script src="renderer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
