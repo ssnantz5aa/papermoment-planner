@@ -323,6 +323,17 @@
   });
 
   /* ── 시작 ───────────────────────────────────────────────────── */
+  function paintHero() {
+    // 히어로 목업
+    paint($('#hero-back'), { type: 'week', week: C.yearWeeks('sun').filter(function (w) { return w.days[3].getMonth() === 0; })[0], month: 0, weekOfMonth: 1 }, 1.55, {});
+    paint($('#hero-front'), { type: 'cover' }, 1.55, {});
+  }
+
+  function drawAll() {
+    refresh();
+    paintHero();
+  }
+
   async function init() {
     $('#store-link').href = STORE_URL;
     buildBibleChips();
@@ -336,23 +347,30 @@
 
     applyConfig(cfg);
 
-    try {
-      await Promise.all([
-        document.fonts.load('400 20px "Nanum Myeongjo"'),
-        document.fonts.load('400 20px "Nanum Gothic"'),
-        document.fonts.load('700 20px "Nanum Gothic"'),
-        document.fonts.load('400 20px "Playfair Display"'),
-        document.fonts.load('400 12px "Poppins"'),
-        document.fonts.load('500 12px "Poppins"')
-      ]);
-      await document.fonts.ready;
-    } catch (e) { /* noop */ }
+    // 폰트가 늦게 오거나 응답이 멈춰도 화면이 비어 있지 않도록 2.5초까지만 기다립니다.
+    const fontLoad = Promise.all([
+      document.fonts.load('400 20px "Nanum Myeongjo"'),
+      document.fonts.load('400 20px "Nanum Gothic"'),
+      document.fonts.load('700 20px "Nanum Gothic"'),
+      document.fonts.load('400 20px "Playfair Display"'),
+      document.fonts.load('400 12px "Poppins"'),
+      document.fonts.load('500 12px "Poppins"')
+    ]).then(function () { return document.fonts.ready; }).catch(function () { /* noop */ });
 
-    refresh();
+    await Promise.race([
+      fontLoad,
+      new Promise(function (resolve) { setTimeout(resolve, 2500); })
+    ]);
 
-    // 히어로 목업
-    paint($('#hero-back'), { type: 'week', week: C.yearWeeks('sun').filter(function (w) { return w.days[3].getMonth() === 0; })[0], month: 0, weekOfMonth: 1 }, 1.55, {});
-    paint($('#hero-front'), { type: 'cover' }, 1.55, {});
+    drawAll();
+
+    // 폰트가 나중에 도착하면 한 번 더 그려서 글꼴까지 정확하게 보여 줍니다.
+    let redrawn = false;
+    fontLoad.then(function () {
+      if (redrawn) return;
+      redrawn = true;
+      drawAll();
+    });
   }
 
   init();
